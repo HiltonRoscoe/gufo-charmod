@@ -8,8 +8,9 @@
 
 # Reference rows, before any axiom. Same decisions as the spine comment.
 # gUFO and markup: import, already on the spine. This module imports the spine only.
-# Normalization Working Draft 19 November 2015, and the drafts of 27 October 2005
-# and 25 February 2004: T4 citation. Recorded in the clause map. Not axiomatized.
+# Normalization Working Draft 19 November 2015: T4 citation.
+# The Recommendation bibliography names that draft without a date.
+# Recorded in the clause map. Not axiomatized.
 # No normalization-form class is declared here.
 # Resource Identifiers Candidate Recommendation: T4 citation. Not axiomatized.
 # Fundamentals Working Drafts of 22 August 2003 and 29 November 1999: T2.

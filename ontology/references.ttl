@@ -34,18 +34,8 @@ charmod:fundamentalsWd19991129 a markup:ReferencedPublication ;
 
 charmod:charmodNorm a markup:ReferencedPublication ;
     rdfs:label "Character Model for the World Wide Web: String Matching and Searching"@en ;
-    cit:citedEdition "bibliography entry undated, latest; pinned W3C Working Draft 19 November 2015" ;
-    rdfs:comment "The Recommendation lists this draft as informative and undated. The member list pins the Working Draft of 19 November 2015, which is the file references/wd-charmod-norm-20151119.html. The drafts of 25 February 2004 and 27 October 2005 are the same unfinished document. No modeledBy. No normalization-form class."@en .
-
-charmod:charmodNormWd20040225 a markup:ReferencedPublication ;
-    rdfs:label "Character Model for the World Wide Web 1.0: Normalization, Working Draft 25 February 2004"@en ;
-    cit:citedEdition "W3C Working Draft 25 February 2004" ;
-    rdfs:comment "An earlier draft of the normalization document. Not axiomatized."@en .
-
-charmod:charmodNormWd20051027 a markup:ReferencedPublication ;
-    rdfs:label "Character Model for the World Wide Web 1.0: Normalization, Working Draft 27 October 2005"@en ;
-    cit:citedEdition "W3C Working Draft 27 October 2005" ;
-    rdfs:comment "An earlier draft of the normalization document. Not axiomatized."@en .
+    cit:citedEdition "W3C Working Draft, undated in the Fundamentals bibliography at http://www.w3.org/TR/charmod-norm; pinned W3C Working Draft 19 November 2015" ;
+    rdfs:comment "The Recommendation bibliography names this as an informative undated Working Draft at http://www.w3.org/TR/charmod-norm. The pinned text is references/wd-charmod-norm-20151119.html, the Working Draft of 19 November 2015. No modeledBy. No normalization-form class."@en .
 
 charmod:charmodResourceIdentifiers a markup:ReferencedPublication ;
     rdfs:label "Character Model for the World Wide Web 1.0: Resource Identifiers"@en ;

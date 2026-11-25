@@ -221,204 +221,204 @@ charmod:Coverage-f-acknowledgements-non-normative a cov:ClauseCoverage ;
 charmod:Coverage-w3c-working-draft-19-november-2015 a cov:ClauseCoverage ;
     cov:clauseNumber "w3c-working-draft-19-november-2015" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "w3c-working-draft-19-november-2015 coverage"@en .
 
 charmod:Coverage-h-abstract a cov:ClauseCoverage ;
     cov:clauseNumber "h-abstract" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-abstract coverage"@en .
 
 charmod:Coverage-h-sotd a cov:ClauseCoverage ;
     cov:clauseNumber "h-sotd" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-sotd coverage"@en .
 
 charmod:Coverage-h-toc a cov:ClauseCoverage ;
     cov:clauseNumber "h-toc" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-toc coverage"@en .
 
 charmod:Coverage-h-goals a cov:ClauseCoverage ;
     cov:clauseNumber "h-goals" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-goals coverage"@en .
 
 charmod:Coverage-h-structure a cov:ClauseCoverage ;
     cov:clauseNumber "h-structure" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-structure coverage"@en .
 
 charmod:Coverage-h-background a cov:ClauseCoverage ;
     cov:clauseNumber "h-background" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-background coverage"@en .
 
 charmod:Coverage-h-terminology a cov:ClauseCoverage ;
     cov:clauseNumber "h-terminology" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-terminology coverage"@en .
 
 charmod:Coverage-h-conformance a cov:ClauseCoverage ;
     cov:clauseNumber "h-conformance" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-conformance coverage"@en .
 
 charmod:Coverage-conformance-1 a cov:ClauseCoverage ;
     cov:clauseNumber "conformance-1" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "conformance-1 coverage"@en .
 
 charmod:Coverage-h-definitioncasefolding a cov:ClauseCoverage ;
     cov:clauseNumber "h-definitioncasefolding" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-definitioncasefolding coverage"@en .
 
 charmod:Coverage-h-canonical_compatibility a cov:ClauseCoverage ;
     cov:clauseNumber "h-canonical_compatibility" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-canonical_compatibility coverage"@en .
 
 charmod:Coverage-h-composition_decomposition a cov:ClauseCoverage ;
     cov:clauseNumber "h-composition_decomposition" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-composition_decomposition coverage"@en .
 
 charmod:Coverage-h-normalization_forms a cov:ClauseCoverage ;
     cov:clauseNumber "h-normalization_forms" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-normalization_forms coverage"@en .
 
 charmod:Coverage-h-characterescapes a cov:ClauseCoverage ;
     cov:clauseNumber "h-characterescapes" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-characterescapes coverage"@en .
 
 charmod:Coverage-h-unicodecontrols a cov:ClauseCoverage ;
     cov:clauseNumber "h-unicodecontrols" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-unicodecontrols coverage"@en .
 
 charmod:Coverage-h-legacycharacterencoding a cov:ClauseCoverage ;
     cov:clauseNumber "h-legacycharacterencoding" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-legacycharacterencoding coverage"@en .
 
 charmod:Coverage-h-otherequivalences a cov:ClauseCoverage ;
     cov:clauseNumber "h-otherequivalences" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-otherequivalences coverage"@en .
 
 charmod:Coverage-h-matchingalgorithm a cov:ClauseCoverage ;
     cov:clauseNumber "h-matchingalgorithm" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-matchingalgorithm coverage"@en .
 
 charmod:Coverage-h-convertingtocommonunicodeform a cov:ClauseCoverage ;
     cov:clauseNumber "h-convertingtocommonunicodeform" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-convertingtocommonunicodeform coverage"@en .
 
 charmod:Coverage-h-choice-of-normalization-form a cov:ClauseCoverage ;
     cov:clauseNumber "h-choice-of-normalization-form" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-choice-of-normalization-form coverage"@en .
 
 charmod:Coverage-h-content-reqs a cov:ClauseCoverage ;
     cov:clauseNumber "h-content-reqs" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-content-reqs coverage"@en .
 
 charmod:Coverage-h-non-normalizing a cov:ClauseCoverage ;
     cov:clauseNumber "h-non-normalizing" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-non-normalizing coverage"@en .
 
 charmod:Coverage-h-normalizing-spec a cov:ClauseCoverage ;
     cov:clauseNumber "h-normalizing-spec" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-normalizing-spec coverage"@en .
 
 charmod:Coverage-h-expandingcharacterescapes a cov:ClauseCoverage ;
     cov:clauseNumber "h-expandingcharacterescapes" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-expandingcharacterescapes coverage"@en .
 
 charmod:Coverage-h-handlingcasefolding a cov:ClauseCoverage ;
     cov:clauseNumber "h-handlingcasefolding" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-handlingcasefolding coverage"@en .
 
 charmod:Coverage-h-formal-language a cov:ClauseCoverage ;
     cov:clauseNumber "h-formal-language" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-formal-language coverage"@en .
 
 charmod:Coverage-h-non-normalizing-requirements a cov:ClauseCoverage ;
     cov:clauseNumber "h-non-normalizing-requirements" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-non-normalizing-requirements coverage"@en .
 
 charmod:Coverage-h-handlingunicodecontrols a cov:ClauseCoverage ;
     cov:clauseNumber "h-handlingunicodecontrols" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-handlingunicodecontrols coverage"@en .
 
 charmod:Coverage-h-searchingconsiderations a cov:ClauseCoverage ;
     cov:clauseNumber "h-searchingconsiderations" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-searchingconsiderations coverage"@en .
 
 charmod:Coverage-changeLog a cov:ClauseCoverage ;
     cov:clauseNumber "changeLog" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "changeLog coverage"@en .
 
 charmod:Coverage-Acknowledgements a cov:ClauseCoverage ;
     cov:clauseNumber "Acknowledgements" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "Acknowledgements coverage"@en .
 
 charmod:Coverage-h-normative-references a cov:ClauseCoverage ;
     cov:clauseNumber "h-normative-references" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-normative-references coverage"@en .
 
 charmod:Coverage-h-informative-references a cov:ClauseCoverage ;
     cov:clauseNumber "h-informative-references" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology. The earlier drafts of 25 February 2004 and 27 October 2005 are the same unfinished document."@en ;
+    cov:nonAxiomatizationRationale "This section is in the String Matching and Searching Working Draft of 19 November 2015. The tracked edition is the Fundamentals Recommendation of 15 February 2005. The draft is pinned as references/wd-charmod-norm-20151119.html and kept as a citation. Its rules are not classes in this ontology."@en ;
     rdfs:label "h-informative-references coverage"@en .
 

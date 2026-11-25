@@ -2,7 +2,7 @@
 
 Character Model for the World Wide Web 1.0: Fundamentals, W3C Recommendation 15 February 2005. Pinned in `references/rec-charmod-20050215.html`.
 
-Character Model for the World Wide Web: String Matching and Searching, W3C Working Draft 19 November 2015, is pinned in `references/wd-charmod-norm-20151119.html`. It is recorded. It is not axiomatized. Normalization forms are not classes. The drafts of 25 February 2004 and 27 October 2005 are the same unfinished document and are citations.
+Character Model for the World Wide Web: String Matching and Searching, W3C Working Draft 19 November 2015, is pinned in `references/wd-charmod-norm-20151119.html`. It is recorded. It is not axiomatized. Normalization forms are not classes. The Fundamentals bibliography names that companion only as an undated Working Draft.
 
 The queue edge is markup. The spine imports gUFO and markup only.
 

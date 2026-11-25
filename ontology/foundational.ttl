@@ -21,9 +21,9 @@
         Publication, formal language, constraint, violation, amends, and alignsWith
         stay in that namespace.
 
-        Normalization Working Draft (member list 19 November 2015; earlier drafts
-        27 October 2005 and 25 February 2004). T4. Citation. Recorded. Not axiomatized.
-        The Recommendation's bibliography leaves the draft undated and says latest.
+        Normalization Working Draft. T4. Citation. Recorded. Not axiomatized.
+        The Recommendation bibliography names an undated Working Draft.
+        The pinned text is the Working Draft of 19 November 2015.
         Resource Identifiers is a Candidate Recommendation in the informative
         references. T4. Citation. Not axiomatized.
         Fundamentals Working Drafts of 22 August 2003 and 29 November 1999.
