@@ -1,0 +1,467 @@
+@prefix charmod: <https://hiltonroscoe.com/ns/gufo/charmod#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#fundamentals-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/charmod#> , <http://purl.org/nemo/gufo#> ;
+    rdfs:label "Character Model examples"@en ;
+    rdfs:comment "Examples and the seventy conformance criteria of the Recommendation of 15 February 2005. Appendix D repeats those criteria and does not add a second individual for any of them. This file does not import the fundamentals module IRI. The gate unions the axioms."@en .
+
+charmod:fundamentalsRecommendation a charmod:TextSpecification, markup:Recommendation ;
+    rdfs:label "Character Model for the World Wide Web 1.0: Fundamentals"@en ;
+    rdfs:comment "W3C Recommendation 15 February 2005."@en ;
+    markup:defines charmod:webCharacterModel .
+
+charmod:webCharacterModel a charmod:CharacterModel ;
+    rdfs:label "Web character model"@en .
+
+charmod:latinCapitalA a charmod:Character ;
+    rdfs:label "Latin capital A"@en .
+
+charmod:sampleGlyph a charmod:Glyph ;
+    rdfs:label "sample glyph"@en .
+
+charmod:sampleContent a charmod:TextualContent ;
+    rdfs:label "sample textual content"@en .
+
+charmod:sampleEncoding a charmod:IdentifiedEncoding ;
+    gufo:inheresIn charmod:sampleContent ;
+    charmod:hasEncoding charmod:utf8 .
+
+charmod:sampleTranscoding a charmod:Transcoding ;
+    charmod:decodesFrom charmod:utf8 ;
+    charmod:encodesTo charmod:utf16 .
+
+charmod:sampleReferenceProcessing a charmod:ReferenceProcessing .
+
+charmod:sampleIndexing a charmod:StringIndexing ;
+    charmod:counts charmod:characterBasis .
+
+charmod:sampleEscape a charmod:CharacterEscape ;
+    rdfs:label "sample character escape"@en .
+
+charmod:sampleEscapeSequence a charmod:EscapeSequence ;
+    rdfs:label "sample escape sequence"@en .
+
+charmod:c001 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C001" ;
+    charmod:requirementLevel charmod:mustNot ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget, charmod:contentTarget ;
+    rdfs:label "character is not a phoneme"@en .
+
+charmod:c002 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C002" ;
+    charmod:requirementLevel charmod:mustNot ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget, charmod:contentTarget ;
+    rdfs:label "character is not a glyph"@en .
+
+charmod:c003 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C003" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget, charmod:contentTarget ;
+    rdfs:label "store text in logical order"@en .
+
+charmod:c075 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C075" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:implementationTarget ;
+    rdfs:label "selection stays in logical order"@en .
+
+charmod:c004 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C004" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "discontiguous logical selection"@en .
+
+charmod:c005 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C005" ;
+    charmod:requirementLevel charmod:mustNot ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget ;
+    rdfs:label "keystroke is not a character"@en .
+
+charmod:c006 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C006" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget ;
+    rdfs:label "sort on collation units"@en .
+
+charmod:c007 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C007" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget ;
+    rdfs:label "relevant language follows the user"@en .
+
+charmod:c066 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C066" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget ;
+    rdfs:label "user can choose collation rules"@en .
+
+charmod:c008 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C008" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget ;
+    rdfs:label "collation covers the Unicode repertoire"@en .
+
+charmod:c009 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C009" ;
+    charmod:requirementLevel charmod:mustNot ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget ;
+    rdfs:label "storage unit is not a character"@en .
+
+charmod:c010 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C010" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "define which meaning of character"@en .
+
+charmod:c067 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C067" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "prefer a specific term"@en .
+
+charmod:c013 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C013" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget, charmod:contentTarget ;
+    rdfs:label "one encoding per textual object"@en .
+
+charmod:c014 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C014" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "text processing follows the reference processing model"@en .
+
+charmod:c070 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C070" ;
+    charmod:requirementLevel charmod:shouldNot ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "do not arbitrarily drop Unicode scalar values"@en .
+
+charmod:c077 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C077" ;
+    charmod:requirementLevel charmod:mustNot ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "no code point above U+10FFFF"@en .
+
+charmod:c079 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C079" ;
+    charmod:requirementLevel charmod:shouldNot ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "avoid Unicode internal-use code points"@en .
+
+charmod:c078 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C078" ;
+    charmod:requirementLevel charmod:mustNot ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "no surrogate code points"@en .
+
+charmod:c015 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C015" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "unique encoding or an identification mechanism"@en .
+
+charmod:c016 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C016" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "new designs prefer a unique encoding"@en .
+
+charmod:c017 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C017" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "keep the base format encoding rules"@en .
+
+charmod:c018 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C018" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "unique encoding is UTF-8, UTF-16, or UTF-32"@en .
+
+charmod:c020 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C020" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "say character encoding, not charset, except for MIME"@en .
+
+charmod:c021 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C021" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "use IANA names when encodings vary"@en .
+
+charmod:c022 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C022" ;
+    charmod:requirementLevel charmod:shouldNot ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget, charmod:contentTarget ;
+    rdfs:label "unregistered encodings only by private agreement"@en .
+
+charmod:c023 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C023" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget, charmod:contentTarget ;
+    rdfs:label "unregistered names start with x-"@en .
+
+charmod:c049 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C049" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:implementationTarget, charmod:contentTarget ;
+    rdfs:label "choose an encoding that represents characters directly"@en .
+
+charmod:c034 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C034" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:contentTarget ;
+    rdfs:label "content uses the identification facilities"@en .
+
+charmod:c024 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C024" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:implementationTarget, charmod:contentTarget ;
+    rdfs:label "labels use the name the format requires"@en .
+
+charmod:c025 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C025" ;
+    charmod:requirementLevel charmod:mustNot ;
+    charmod:addresses charmod:implementationTarget, charmod:contentTarget ;
+    rdfs:label "an IANA name labels only that encoding"@en .
+
+charmod:c026 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C026" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "admit at least UTF-8 or UTF-16 when encodings vary"@en .
+
+charmod:c027 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C027" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "a default is UTF-8 or UTF-16"@en .
+
+charmod:c028 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C028" ;
+    charmod:requirementLevel charmod:mustNot ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "no heuristic encoding detection"@en .
+
+charmod:c029 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C029" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:implementationTarget ;
+    rdfs:label "receivers use the specification encoding information"@en .
+
+charmod:c030 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C030" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:implementationTarget ;
+    rdfs:label "an IANA name is interpreted as registered"@en .
+
+charmod:c031 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C031" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:implementationTarget ;
+    rdfs:label "a missing charset uses the specified default"@en .
+
+charmod:c035 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C035" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "define how conflicting encoding labels are resolved"@en .
+
+charmod:c033 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C033" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:implementationTarget ;
+    rdfs:label "implement identification and conflict resolution"@en .
+
+charmod:c073 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C073" ;
+    charmod:requirementLevel charmod:shouldNot ;
+    charmod:addresses charmod:contentTarget ;
+    rdfs:label "public content avoids the private-use area"@en .
+
+charmod:c076 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C076" ;
+    charmod:requirementLevel charmod:mustNot ;
+    charmod:addresses charmod:contentTarget ;
+    rdfs:label "a code point is used only for its coded meaning"@en .
+
+charmod:c038 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C038" ;
+    charmod:requirementLevel charmod:mustNot ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "do not require particular private-use assignments"@en .
+
+charmod:c039 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C039" ;
+    charmod:requirementLevel charmod:mustNot ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "do not require a private-use agreement mechanism"@en .
+
+charmod:c040 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C040" ;
+    charmod:requirementLevel charmod:shouldNot ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget ;
+    rdfs:label "do not forbid private-use by private agreement"@en .
+
+charmod:c041 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C041" ;
+    charmod:requirementLevel charmod:may ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "markup may carry symbols outside Unicode"@en .
+
+charmod:c068 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C068" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "allow graphics instead of misusing characters"@en .
+
+charmod:c042 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C042" ;
+    charmod:requirementLevel charmod:shouldNot ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "do not invent an escape if one exists"@en .
+
+charmod:c043 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C043" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "minimize distinct escape spellings"@en .
+
+charmod:c044 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C044" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "an escape has an end or a fixed length"@en .
+
+charmod:c045 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C045" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "a numeric escape is the Unicode code point"@en .
+
+charmod:c046 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C046" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "an escaped character is allowed where the character is"@en .
+
+charmod:c047 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C047" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:implementationTarget, charmod:contentTarget ;
+    rdfs:label "escape only when the character is not directly representable"@en .
+
+charmod:c048 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C048" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:implementationTarget, charmod:contentTarget ;
+    rdfs:label "prefer hexadecimal numeric escapes"@en .
+
+charmod:c050 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C050" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "keep compatibility characters out of syntax"@en .
+
+charmod:c011 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C011" ;
+    charmod:requirementLevel charmod:shouldNot ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "do not define a string as a byte string"@en .
+
+charmod:c012 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C012" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "define strings as character strings"@en .
+
+charmod:c051 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C051" ;
+    charmod:requirementLevel charmod:recommended ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget ;
+    rdfs:label "index by character string"@en .
+
+charmod:c052 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C052" ;
+    charmod:requirementLevel charmod:may ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget ;
+    rdfs:label "code-unit indexing only for a measured internal gain"@en .
+
+charmod:c071 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C071" ;
+    charmod:requirementLevel charmod:may ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget ;
+    rdfs:label "grapheme-cluster indexing for user interaction"@en .
+
+charmod:c074 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C074" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "define grapheme clusters when indexing by them"@en .
+
+charmod:c072 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C072" ;
+    charmod:requirementLevel charmod:notRecommended ;
+    charmod:addresses charmod:specificationTarget, charmod:implementationTarget ;
+    rdfs:label "do not index by byte string"@en .
+
+charmod:c053 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C053" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "offer identification other than indexes"@en .
+
+charmod:c054 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C054" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:implementationTarget, charmod:contentTarget ;
+    rdfs:label "prefer those other identifications"@en .
+
+charmod:c055 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C055" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "an index is a boundary between units"@en .
+
+charmod:c056 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C056" ;
+    charmod:requirementLevel charmod:shouldNot ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "an API boundary is not a single character"@en .
+
+charmod:c057 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C057" ;
+    charmod:requirementLevel charmod:recommended ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "zero origin for indexes"@en .
+
+charmod:c062 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C062" ;
+    charmod:requirementLevel charmod:should ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "reference Unicode for character semantics"@en .
+
+charmod:c063 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C063" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "a generic Unicode reference includes characters allocated later"@en .
+
+charmod:c064 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C064" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "a generic Unicode reference is the latest version at publication"@en .
+
+charmod:c065 a charmod:ConformanceCriterion ;
+    charmod:criterionId "C065" ;
+    charmod:requirementLevel charmod:must ;
+    charmod:addresses charmod:specificationTarget ;
+    rdfs:label "a generic ISO/IEC 10646 reference is the latest version at publication"@en .
+

@@ -1,0 +1,129 @@
+@prefix charmod: <https://hiltonroscoe.com/ns/gufo/charmod#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/charmod#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-Character Model Phase 1 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO and markup. Domain questions are entailments with a positive count, a SELECT row count, an inconsistency probe, or an asserted owl:disjointWith. An expected count of 0 on an entailment is not used."@en .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/charmod#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/charmod#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-character> a cq:Question ;
+    cq:id "latin-capital-a-is-a-character" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX charmod: <https://hiltonroscoe.com/ns/gufo/charmod#>
+        ASK { charmod:latinCapitalA a charmod:Character }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-transcoding> a cq:Question ;
+    cq:id "sample-transcoding-is-transcoding" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX charmod: <https://hiltonroscoe.com/ns/gufo/charmod#>
+        ASK { charmod:sampleTranscoding a charmod:Transcoding }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-transcoding-event> a cq:Question ;
+    cq:id "sample-transcoding-is-an-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX charmod: <https://hiltonroscoe.com/ns/gufo/charmod#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { charmod:sampleTranscoding a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-encoding> a cq:Question ;
+    cq:id "sample-encoding-value-is-utf-8" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX charmod: <https://hiltonroscoe.com/ns/gufo/charmod#>
+        ASK { charmod:sampleEncoding charmod:hasEncoding charmod:utf8 }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-criterion> a cq:Question ;
+    cq:id "c014-is-a-conformance-criterion" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX charmod: <https://hiltonroscoe.com/ns/gufo/charmod#>
+        ASK { charmod:c014 a charmod:ConformanceCriterion }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-criterion-count> a cq:Question ;
+    cq:id "seventy-conformance-criteria" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 70 ;
+    cq:sparql """
+        PREFIX charmod: <https://hiltonroscoe.com/ns/gufo/charmod#>
+        SELECT ?c WHERE { ?c a charmod:ConformanceCriterion }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-character-glyph> a cq:Question ;
+    cq:id "character-disjoint-glyph" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left charmod:Character ;
+    cq:right charmod:Glyph .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-character-codeunit> a cq:Question ;
+    cq:id "character-disjoint-code-unit" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left charmod:Character ;
+    cq:right charmod:CodeUnit .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-escape-sequence> a cq:Question ;
+    cq:id "escape-disjoint-escape-sequence" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left charmod:CharacterEscape ;
+    cq:right charmod:EscapeSequence .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-string-bytes> a cq:Question ;
+    cq:id "character-string-disjoint-byte-string" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left charmod:CharacterString ;
+    cq:right charmod:ByteString .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#cq-glyph-character-probe> a cq:Question ;
+    cq:id "glyph-cannot-be-a-character" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix charmod: <https://hiltonroscoe.com/ns/gufo/charmod#> .
+        <https://hiltonroscoe.com/ns/gufo/charmod#probeGlyphCharacter> a charmod:Character, charmod:Glyph .
+        """ .

@@ -1,0 +1,214 @@
+2-conformance	MUST	The key words " MUST ", " MUST NOT ", " REQUIRED ", " SHALL ", " SHALL NOT ", SHOULD ", " SHOULD NOT ", " RECOMMENDED ", " MAY " and " OPTIONAL " in this document are to be interpreted as described in RFC 2119 [RFC 2119] .
+2-conformance	SHOULD	NOTE: RFC 2119 makes it clear that requirements that use SHOULD are not optional and must be complied with unless there are specific reasons not to: " This word, or the adjective "RECOMMENDED", mean that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.
+2-conformance	SHOULD	A specification conforms to this document if it: does not violate any conformance criteria preceded by [S], documents the reason for any deviation from criteria where the imperative is SHOULD , SHOULD NOT , or RECOMMENDED , where applicable, requires implementations conforming to the specification to conform to this document, where applicable, requires content conforming to the specification to conform to this document.
+3-2-units-of-aural-rendering	MUST NOT	C001   [S]   [I]   [C]   Specifications, software and content MUST NOT require or depend on a one-to-one correspondence between characters and the sounds of a language.
+C001	MUST NOT	C002   [S]   [I]   [C]   Specifications, software and content MUST NOT require or depend on a one-to-one mapping between characters and units of displayed text.
+C002	MUST	C003   [S]   [I]   [C]   Protocols, data formats and APIs MUST store, interchange or process text data in logical order.
+C002	MUST	C075   [I]  Independent of whether some implementation uses logical selection or visual selection, characters selected MUST be kept in logical order in storage.
+C002	SHOULD	C004   [S]   Specifications of protocols and APIs that involve selection of ranges SHOULD provide for discontiguous logical selections, at least to the extent necessary to support implementation of visual selection on screen on top of those protocols and APIs.
+C004	MUST NOT	C005   [S]   [I]   Specifications and software MUST NOT require nor depend on a single keystroke resulting in a single character, nor that a single character be input with a single keystroke (even with modifiers), nor that keyboards are the same all over the world.
+C005	SHOULD	C006   [S]   [I]   Software that sorts or searches text for users SHOULD do so on the basis of appropriate collation units and ordering rules for the relevant language and/or application.
+C005	SHOULD	C007   [S]   [I]   Where searching or sorting is done dynamically, particularly in a multilingual environment, the 'relevant language' SHOULD be determined to be that of the current user, and may thus differ from user to user.
+C005	SHOULD	C066   [S]   [I]   Software that allows users to sort or search text SHOULD allow the user to select alternative rules for collation units and ordering.
+C005	SHOULD	C008   [S]   [I]   Specifications and implementations of sorting and searching algorithms SHOULD accommodate text that contains any character in Unicode.
+C008	MUST NOT	C009   [S]   [I]   Specifications, software and content MUST NOT require or depend on a one-to-one relationship between characters and units of physical storage.
+C009	MUST	C010   [S]   When specifications use the term ' character ' the specifications MUST define which meaning they intend.
+C009	SHOULD	C067   [S]   Specifications SHOULD use specific terms, when available, instead of the general term 'character'.
+def-transcoding	MUST	C013   [S]   [C]   Textual data objects defined by protocol or format specifications MUST be in a single character encoding.
+def-transcoding	MUST	C014 [S]   All specifications that involve processing of text MUST specify the processing of text according to the Reference Processing Model , namely: Specifications MUST define text in terms of Unicode characters, not bytes or glyphs .
+def-transcoding	MAY	For their textual data objects specifications MAY allow use of any character encoding which can be transcoded to a Unicode encoding form.
+def-transcoding	MAY	Specifications MAY choose to disallow or deprecate some character encodings and to make others mandatory.
+def-transcoding	MUST	Independent of the actual character encoding, the specified behavior MUST be the same as if the processing happened as follows: The character encoding of any textual data object received by the application implementing the specification MUST be determined and the data object MUST be interpreted as a sequence of Unicode characters - this MUST be equivalent to transcoding the data object to some Unicode encoding form , adjusting any character encoding label if necessary, and receiving it in that Unicode encoding form.
+def-transcoding	MUST	All processing MUST take place on this sequence of Unicode characters.
+def-transcoding	MUST	If text is output by the application, the sequence of Unicode characters MUST be encoded using a character encoding chosen among those allowed by the specification.
+def-transcoding	MAY	If a specification is such that multiple textual data objects are involved (such as an XML document referring to external parsed entities), it MAY choose to allow these data objects to be in different character encodings.
+def-transcoding	MUST	In all cases, the Reference Processing Model MUST be applied to all textual data objects.
+def-transcoding	SHOULD NOT	C070   [S]   Specifications SHOULD NOT arbitrarily exclude code points from the full range of Unicode code points from U+0000 to U+10FFFF inclusive.
+def-transcoding	MUST NOT	C077   [S]   Specifications MUST NOT allow code points above U+10FFFF.
+def-transcoding	SHOULD NOT	C079   [S]  Specifications SHOULD NOT allow the use of codepoints reserved by Unicode for internal use.
+def-transcoding	MUST NOT	C078   [S]   Specifications MUST NOT allow the use of surrogate code points.
+C078	MUST	C015   [S]   Specifications MUST either specify a unique character encoding, or provide character encoding identification mechanisms such that the encoding of text can be reliably identified.
+C078	SHOULD	C016   [S]   When designing a new protocol, format or API, specifications SHOULD require a unique character encoding.
+C078	SHOULD	C017   [S]   When basing a protocol, format, or API on a protocol, format, or API that already has rules for character encoding, specifications SHOULD use rather than change these rules.
+C017	MUST	C018   [S]   When a unique character encoding is required, the character encoding MUST be UTF-8, UTF-16 or UTF-32.
+C017	MUST	NOTE: The IETF Charset Policy [RFC 2277] specifies that on the Internet " Protocols MUST be able to use the UTF-8 charset ".
+C018	SHOULD	C020   [S]   Specifications SHOULD avoid using the terms ' character set ' and ' charset ' to refer to a character encoding, except when the latter is used to refer to the MIME charset parameter or its IANA-registered values.
+C018	RECOMMENDED	The term ' character encoding ', or in specific cases the terms ' character encoding form ' or ' character encoding scheme ', are RECOMMENDED .
+C018	SHOULD	C021   [S]   If the unique encoding approach is not taken, specifications SHOULD require the use of the IANA charset registry names, and in particular the names identified in the registry as ' MIME preferred names ', to designate character encodings in protocols, data formats and APIs.
+C018	SHOULD NOT	C022   [S]   [I]   [C]   Character encodings that are not in the IANA registry SHOULD NOT be used, except by private agreement.
+C018	MUST	C023   [S]   [I]   [C]   If an unregistered character encoding is used, the convention of using ' x- ' at the beginning of the name MUST be followed.
+C018	SHOULD	C049   [I]   [C]   The character encoding of content SHOULD be chosen so that it maximizes the opportunity to directly represent characters (ie.
+C018	MUST	C034   [C]   If facilities are offered for identifying character encoding, content MUST make use of them; where the facilities offered for character encoding identification include defaults (e.g.
+C018	MUST	C024   [I]   [C]   Content and software that label text data MUST use one of the names required by the appropriate specification (e.g.
+C018	SHOULD	the XML specification when editing XML text) and SHOULD use the MIME preferred name of a character encoding to label data in that character encoding.
+C018	MUST NOT	C025   [I]   [C]   An IANA-registered charset name MUST NOT be used to label text data in a character encoding other than the one identified in the IANA registration of that name.
+C018	MUST	C026   [S]   If the unique encoding approach is not chosen, specifications MUST designate at least one of the UTF-8 and UTF-16 encoding forms of Unicode as admissible character encodings and SHOULD choose at least one of UTF-8 or UTF-16 as required encoding forms (encoding forms that MUST be supported by implementations of the specification).
+C018	MUST	C027   [S]   Specifications that require a default encoding MUST define either UTF-8 or UTF-16 as the default, or both if they define suitable means of distinguishing them.
+C018	MUST NOT	C028   [S]   Specifications MUST NOT propose the use of heuristics to determine the encoding of data.
+C018	MUST	C029   [I]   Receiving software MUST determine the encoding of data from available information according to appropriate specifications.
+C018	MUST	C030   [I]   When an IANA-registered charset name is recognized, receiving software MUST interpret the received data according to the encoding associated with the name in the IANA registry.
+C018	MUST	C031   [I]   When no charset is provided receiving software MUST adhere to the default character encoding(s) specified in the specification.
+C018	MUST	C035   [S]   Specifications MUST define conflict-resolution mechanisms (e.g.
+C018	MUST	C033   [I]   Software MUST completely implement the mechanisms for character encoding identification and conflict resolution.
+C033	SHOULD NOT	C073   [C]   Publicly interchanged content SHOULD NOT use codepoints in the private use area.
+C033	MUST NOT	C076   [C]  Content MUST NOT use a code point for any purpose other than that defined by its coded character set.
+C033	MUST NOT	C038   [S]   Specifications MUST NOT require the use of private use area characters with particular assignments.
+C033	MUST NOT	C039   [S]   Specifications MUST NOT require the use of mechanisms for defining agreements of private use code points.
+C033	SHOULD NOT	C040   [S]   [I]   Specifications and implementations SHOULD NOT disallow the use of private use code points by private agreement.
+C033	MAY	C041   [S]   Specifications MAY define markup to allow the transmission of symbols not in Unicode or to identify specific variants of Unicode characters.
+C033	SHOULD	C068   [S]  Specifications SHOULD allow the inclusion of or reference to pictures and graphics where appropriate, to eliminate the need to (mis)use character-oriented mechanisms for pictures or graphics.
+C068	SHOULD NOT	C042   [S]   Specifications SHOULD NOT invent a new escaping mechanism if an appropriate one already exists.
+C068	SHOULD	C043   [S]   The number of different ways to escape a character SHOULD be minimized (ideally to one).
+C068	SHOULD	C044   [S]   Escape syntax SHOULD require either explicit end delimiters or a fixed number of characters in each character escape.
+C068	SHOULD	Escape syntaxes where the end is determined by any character outside the set of characters admissible in the character escape itself SHOULD be avoided.
+C068	MUST	C045   [S]   Whenever specifications define character escapes that allow the representation of characters using a number, the number MUST represent the Unicode code point of the character and SHOULD be in hexadecimal notation.
+C068	SHOULD	C046   [S]   Escaped characters SHOULD be acceptable wherever their unescaped forms are; this does not preclude that syntax-significant characters, when escaped, lose their significance in the syntax.
+C068	SHOULD	The following guidelines apply to content developers, as well as to software that generates content: C047   [I]   [C]   Escapes SHOULD only be used when the characters to be expressed are not directly representable in the format or the character encoding of the document, or when the visual representation of the character is unclear.
+C068	SHOULD	C048   [I]   [C]   Content SHOULD use the hexadecimal form of character escapes rather than the decimal form when there are both.
+C048	SHOULD	C050   [S]   Specifications SHOULD exclude compatibility characters in the syntactic elements (markup, delimiters, identifiers) of the formats they define.
+6-1-string-concepts	SHOULD NOT	C011   [S]   Specifications SHOULD NOT define a string as a ' byte string '.
+6-1-string-concepts	SHOULD	C012   [S]   The ' character string ' definition SHOULD be used by most specifications.
+def-grapheme-string	RECOMMENDED	In particular: C051   [S]   [I]   The character string is RECOMMENDED as a basis for string indexing.
+def-grapheme-string	MAY	C052   [S]   [I]   A code unit string MAY be used as a basis for string indexing if this results in a significant improvement in the efficiency of internal operations when compared to the use of character string .
+def-grapheme-string	MAY	C071   [S]   [I]   Grapheme clusters MAY be used as a basis for string indexing in applications where user interaction is the primary concern.
+def-grapheme-string	MUST	C074   [S]  Specifications that define indexing in terms of grapheme clusters MUST either: a) define grapheme clusters in terms of default grapheme clusters as defined in Unicode Standard Annex #29, Text Boundaries [UTR #29] , or b) define specifically how tailoring is applied to the indexing operation.
+def-grapheme-string	RECOMMENDED	C072   [S]   [I]   The use of byte strings for indexing is NOT RECOMMENDED .
+def-grapheme-string	SHOULD	C053   [S]   Specifications that need a way to identify substrings or point within a string SHOULD provide ways other than string indexing to perform this operation.
+def-grapheme-string	SHOULD	C054   [I]   [C]   Users of specifications (software developers, content developers) SHOULD whenever possible prefer ways other than string indexing to identify substrings or point within a string.
+def-grapheme-string	SHOULD	C055   [S]   Specifications SHOULD understand and process single characters as substrings, and treat indices as boundary positions between counting units, regardless of the choice of counting units.
+def-grapheme-string	SHOULD NOT	C056   [S]   Specifications of APIs SHOULD NOT specify single characters or single ' units of encoding ' as argument or return types.
+def-grapheme-string	RECOMMENDED	C057   [S]   When the positions between the units are counted for string indexing, starting with an index of 0 for the position at the start of the string is the RECOMMENDED solution, with the last index then being equal to the number of counting units in the string.
+C057	SHOULD	C062   [S]   Since specifications in general need both a definition for their characters and the semantics associated with these characters, specifications SHOULD include a reference to the Unicode Standard, whether or not they include a reference to ISO/IEC 10646.
+C057	MUST	C063   [S]   A generic reference to the Unicode Standard MUST be made if it is desired that characters allocated after a specification is published are usable with that specification.
+C057	MAY	A specific reference to the Unicode Standard MAY be included to ensure that functionality depending on a particular version is available and will not change over time.
+C057	MUST	C064   [S]   All generic references to the Unicode Standard [Unicode] MUST refer to the latest version of the Unicode Standard available at the date of publication of the containing specification.
+C057	MUST	C065   [S]   All generic references to ISO/IEC 10646 [ISO/IEC 10646] MUST refer to the latest version of ISO/IEC 10646 available at the date of publication of the containing specification.
+tamil	MUST NOT	C001 [S]   [I]   [C]   Specifications, software and content MUST NOT require or depend on a one-to-one correspondence between characters and the sounds of a language.
+tamil	MUST NOT	C002 [S]   [I]   [C]   Specifications, software and content MUST NOT require or depend on a one-to-one mapping between characters and units of displayed text.
+tamil	MUST	C003 [S]   [I]   [C]   Protocols, data formats and APIs MUST store, interchange or process text data in logical order.
+tamil	MUST	C075 [I]   Independent of whether some implementation uses logical selection or visual selection, characters selected MUST be kept in logical order in storage.
+tamil	SHOULD	C004 [S]   Specifications of protocols and APIs that involve selection of ranges SHOULD provide for discontiguous logical selections, at least to the extent necessary to support implementation of visual selection on screen on top of those protocols and APIs.
+tamil	MUST NOT	C005 [S]   [I]   Specifications and software MUST NOT require nor depend on a single keystroke resulting in a single character, nor that a single character be input with a single keystroke (even with modifiers), nor that keyboards are the same all over the world.
+tamil	SHOULD	C006 [S]   [I]   Software that sorts or searches text for users SHOULD do so on the basis of appropriate collation units and ordering rules for the relevant language and/or application.
+tamil	SHOULD	C007 [S]   [I]   Where searching or sorting is done dynamically, particularly in a multilingual environment, the 'relevant language' SHOULD be determined to be that of the current user, and may thus differ from user to user.
+tamil	SHOULD	C066 [S]   [I]   Software that allows users to sort or search text SHOULD allow the user to select alternative rules for collation units and ordering.
+tamil	SHOULD	C008 [S]   [I]   Specifications and implementations of sorting and searching algorithms SHOULD accommodate text that contains any character in Unicode.
+tamil	MUST NOT	C009 [S]   [I]   Specifications, software and content MUST NOT require or depend on a one-to-one relationship between characters and units of physical storage.
+tamil	MUST	C010 [S]   When specifications use the term ' character ' the specifications MUST define which meaning they intend.
+tamil	SHOULD	C067 [S]   Specifications SHOULD use specific terms, when available, instead of the general term 'character'.
+tamil	MUST	C013 [S]   [C]   Textual data objects defined by protocol or format specifications MUST be in a single character encoding.
+tamil	MUST	C014 [S]   All specifications that involve processing of text MUST specify the processing of text according to the Reference Processing Model , namely: Specifications MUST define text in terms of Unicode characters, not bytes or glyphs .
+tamil	MAY	For their textual data objects specifications MAY allow use of any character encoding which can be transcoded to a Unicode encoding form.
+tamil	MAY	Specifications MAY choose to disallow or deprecate some character encodings and to make others mandatory.
+tamil	MUST	Independent of the actual character encoding, the specified behavior MUST be the same as if the processing happened as follows: The character encoding of any textual data object received by the application implementing the specification MUST be determined and the data object MUST be interpreted as a sequence of Unicode characters - this MUST be equivalent to transcoding the data object to some Unicode encoding form , adjusting any character encoding label if necessary, and receiving it in that Unicode encoding form.
+tamil	MUST	All processing MUST take place on this sequence of Unicode characters.
+tamil	MUST	If text is output by the application, the sequence of Unicode characters MUST be encoded using a character encoding chosen among those allowed by the specification.
+tamil	MAY	If a specification is such that multiple textual data objects are involved (such as an XML document referring to external parsed entities), it MAY choose to allow these data objects to be in different character encodings.
+tamil	MUST	In all cases, the Reference Processing Model MUST be applied to all textual data objects.
+tamil	SHOULD NOT	C070 [S]   Specifications SHOULD NOT arbitrarily exclude code points from the full range of Unicode code points from U+0000 to U+10FFFF inclusive.
+tamil	MUST NOT	C077 [S]   Specifications MUST NOT allow code points above U+10FFFF.
+tamil	SHOULD NOT	C079 [S]   Specifications SHOULD NOT allow the use of codepoints reserved by Unicode for internal use.
+tamil	MUST NOT	C078 [S]   Specifications MUST NOT allow the use of surrogate code points.
+tamil	MUST	C015 [S]   Specifications MUST either specify a unique character encoding, or provide character encoding identification mechanisms such that the encoding of text can be reliably identified.
+tamil	SHOULD	C016 [S]   When designing a new protocol, format or API, specifications SHOULD require a unique character encoding.
+tamil	SHOULD	C017 [S]   When basing a protocol, format, or API on a protocol, format, or API that already has rules for character encoding, specifications SHOULD use rather than change these rules.
+tamil	MUST	C018 [S]   When a unique character encoding is required, the character encoding MUST be UTF-8, UTF-16 or UTF-32.
+tamil	SHOULD	C020 [S]   Specifications SHOULD avoid using the terms ' character set ' and ' charset ' to refer to a character encoding, except when the latter is used to refer to the MIME charset parameter or its IANA-registered values.
+tamil	RECOMMENDED	The term ' character encoding ', or in specific cases the terms ' character encoding form ' or ' character encoding scheme ', are RECOMMENDED .
+tamil	SHOULD	C021 [S]   If the unique encoding approach is not taken, specifications SHOULD require the use of the IANA charset registry names, and in particular the names identified in the registry as ' MIME preferred names ', to designate character encodings in protocols, data formats and APIs.
+tamil	SHOULD NOT	C022 [S]   [I]   [C]   Character encodings that are not in the IANA registry SHOULD NOT be used, except by private agreement.
+tamil	MUST	C023 [S]   [I]   [C]   If an unregistered character encoding is used, the convention of using ' x- ' at the beginning of the name MUST be followed.
+tamil	SHOULD	C049 [I]   [C]   The character encoding of content SHOULD be chosen so that it maximizes the opportunity to directly represent characters (ie.
+tamil	MUST	C034 [C]   If facilities are offered for identifying character encoding, content MUST make use of them; where the facilities offered for character encoding identification include defaults (e.g.
+tamil	MUST	C024 [I]   [C]   Content and software that label text data MUST use one of the names required by the appropriate specification (e.g.
+tamil	SHOULD	the XML specification when editing XML text) and SHOULD use the MIME preferred name of a character encoding to label data in that character encoding.
+tamil	MUST NOT	C025 [I]   [C]   An IANA-registered charset name MUST NOT be used to label text data in a character encoding other than the one identified in the IANA registration of that name.
+tamil	MUST	C026 [S]   If the unique encoding approach is not chosen, specifications MUST designate at least one of the UTF-8 and UTF-16 encoding forms of Unicode as admissible character encodings and SHOULD choose at least one of UTF-8 or UTF-16 as required encoding forms (encoding forms that MUST be supported by implementations of the specification).
+tamil	MUST	C027 [S]   Specifications that require a default encoding MUST define either UTF-8 or UTF-16 as the default, or both if they define suitable means of distinguishing them.
+tamil	MUST NOT	C028 [S]   Specifications MUST NOT propose the use of heuristics to determine the encoding of data.
+tamil	MUST	C029 [I]   Receiving software MUST determine the encoding of data from available information according to appropriate specifications.
+tamil	MUST	C030 [I]   When an IANA-registered charset name is recognized, receiving software MUST interpret the received data according to the encoding associated with the name in the IANA registry.
+tamil	MUST	C031 [I]   When no charset is provided receiving software MUST adhere to the default character encoding(s) specified in the specification.
+tamil	MUST	C035 [S]   Specifications MUST define conflict-resolution mechanisms (e.g.
+tamil	MUST	C033 [I]   Software MUST completely implement the mechanisms for character encoding identification and conflict resolution.
+tamil	SHOULD NOT	C073 [C]   Publicly interchanged content SHOULD NOT use codepoints in the private use area.
+tamil	MUST NOT	C076 [C]   Content MUST NOT use a code point for any purpose other than that defined by its coded character set.
+tamil	MUST NOT	C038 [S]   Specifications MUST NOT require the use of private use area characters with particular assignments.
+tamil	MUST NOT	C039 [S]   Specifications MUST NOT require the use of mechanisms for defining agreements of private use code points.
+tamil	SHOULD NOT	C040 [S]   [I]   Specifications and implementations SHOULD NOT disallow the use of private use code points by private agreement.
+tamil	MAY	C041 [S]   Specifications MAY define markup to allow the transmission of symbols not in Unicode or to identify specific variants of Unicode characters.
+tamil	SHOULD	C068 [S]   Specifications SHOULD allow the inclusion of or reference to pictures and graphics where appropriate, to eliminate the need to (mis)use character-oriented mechanisms for pictures or graphics.
+tamil	SHOULD NOT	C042 [S]   Specifications SHOULD NOT invent a new escaping mechanism if an appropriate one already exists.
+tamil	SHOULD	C043 [S]   The number of different ways to escape a character SHOULD be minimized (ideally to one).
+tamil	SHOULD	C044 [S]   Escape syntax SHOULD require either explicit end delimiters or a fixed number of characters in each character escape.
+tamil	SHOULD	Escape syntaxes where the end is determined by any character outside the set of characters admissible in the character escape itself SHOULD be avoided.
+tamil	MUST	C045 [S]   Whenever specifications define character escapes that allow the representation of characters using a number, the number MUST represent the Unicode code point of the character and SHOULD be in hexadecimal notation.
+tamil	SHOULD	C046 [S]   Escaped characters SHOULD be acceptable wherever their unescaped forms are; this does not preclude that syntax-significant characters, when escaped, lose their significance in the syntax.
+tamil	SHOULD	C047 [I]   [C]   Escapes SHOULD only be used when the characters to be expressed are not directly representable in the format or the character encoding of the document, or when the visual representation of the character is unclear.
+tamil	SHOULD	C048 [I]   [C]   Content SHOULD use the hexadecimal form of character escapes rather than the decimal form when there are both.
+tamil	SHOULD	C050 [S]   Specifications SHOULD exclude compatibility characters in the syntactic elements (markup, delimiters, identifiers) of the formats they define.
+tamil	SHOULD NOT	C011 [S]   Specifications SHOULD NOT define a string as a ' byte string '.
+tamil	SHOULD	C012 [S]   The ' character string ' definition SHOULD be used by most specifications.
+tamil	RECOMMENDED	C051 [S]   [I]   The character string is RECOMMENDED as a basis for string indexing.
+tamil	MAY	C052 [S]   [I]   A code unit string MAY be used as a basis for string indexing if this results in a significant improvement in the efficiency of internal operations when compared to the use of character string .
+tamil	MAY	C071 [S]   [I]   Grapheme clusters MAY be used as a basis for string indexing in applications where user interaction is the primary concern.
+tamil	MUST	C074 [S]   Specifications that define indexing in terms of grapheme clusters MUST either: a) define grapheme clusters in terms of default grapheme clusters as defined in Unicode Standard Annex #29, Text Boundaries [UTR #29] , or b) define specifically how tailoring is applied to the indexing operation.
+tamil	RECOMMENDED	C072 [S]   [I]   The use of byte strings for indexing is NOT RECOMMENDED .
+tamil	SHOULD	C053 [S]   Specifications that need a way to identify substrings or point within a string SHOULD provide ways other than string indexing to perform this operation.
+tamil	SHOULD	C054 [I]   [C]   Users of specifications (software developers, content developers) SHOULD whenever possible prefer ways other than string indexing to identify substrings or point within a string.
+tamil	SHOULD	C055 [S]   Specifications SHOULD understand and process single characters as substrings, and treat indices as boundary positions between counting units, regardless of the choice of counting units.
+tamil	SHOULD NOT	C056 [S]   Specifications of APIs SHOULD NOT specify single characters or single ' units of encoding ' as argument or return types.
+tamil	RECOMMENDED	C057 [S]   When the positions between the units are counted for string indexing, starting with an index of 0 for the position at the start of the string is the RECOMMENDED solution, with the last index then being equal to the number of counting units in the string.
+tamil	SHOULD	C062 [S]   Since specifications in general need both a definition for their characters and the semantics associated with these characters, specifications SHOULD include a reference to the Unicode Standard, whether or not they include a reference to ISO/IEC 10646.
+tamil	MUST	C063 [S]   A generic reference to the Unicode Standard MUST be made if it is desired that characters allocated after a specification is published are usable with that specification.
+tamil	MAY	A specific reference to the Unicode Standard MAY be included to ensure that functionality depending on a particular version is available and will not change over time.
+tamil	MUST	C064 [S]   All generic references to the Unicode Standard [Unicode] MUST refer to the latest version of the Unicode Standard available at the date of publication of the containing specification.
+tamil	MUST	C065 [S]   All generic references to ISO/IEC 10646 [ISO/IEC 10646] MUST refer to the latest version of ISO/IEC 10646 available at the date of publication of the containing specification.
+h-conformance	MAY	The key words MAY , MUST , MUST NOT , NOT RECOMMENDED , RECOMMENDED , SHOULD , and SHOULD NOT are to be interpreted as described in [ RFC2119 ].
+conformance-1	MUST	Specifications conform to this document if they: do not violate any conformance criteria preceded by [S] where the imperative is MUST or MUST NOT , document the reason for any deviation from criteria where the imperative is SHOULD , SHOULD NOT , or RECOMMENDED , make it a conformance requirement for implementations to conform to this document, make it a conformance requirement for content to conform to this document.
+h-definitioncasefolding	SHOULD	In these cases, tailoring of the Unicode case-fold mappings above to match the expectations of that language SHOULD be specified and applied.
+h-matchingalgorithm	MUST	String identity matching MUST be performed as if the following steps were followed: Conversion to a common Unicode encoding form of the strings to be compared [ Encoding ].
+h-convertingtocommonunicodeform	RECOMMENDED	[C][I] For content authors and implementations, it is RECOMMENDED that conversions from legacy character encodings use a "normalizing transcoder".
+h-convertingtocommonunicodeform	SHOULD	[I] Authoring tools SHOULD provide a means of normalizing resources and warn the user when a given resource is not in Unicode Normalization Form C.
+h-content-reqs	SHOULD	[C] Resources SHOULD be produced, stored, and exchanged in Unicode Normalization Form C ( NFC ).
+h-content-reqs	MUST NOT	[I] Implementations MUST NOT normalize any resource during processing, storage, or exchange except with explicit permission from the user.
+h-content-reqs	SHOULD	[I] Implementations which transcode text from a legacy character encoding to a Unicode encoding form SHOULD use a normalizing transcoder that produces Unicode Normalization Form C ( NFC ).
+h-content-reqs	SHOULD NOT	[C] Authors SHOULD NOT include combining marks without a preceding base character in a resource.
+h-content-reqs	MAY	[S] Specifications of text-based formats and protocols MAY specify that all or part of the textual content of that format or protocol is normalized using Unicode Normalization Form C ( NFC ).
+h-non-normalizing	SHOULD	The following requirements pertain to any specification that specifies explicitly that normalization is not to be applied automatically to content (which SHOULD include all new specifications): [S] Specifications that do not normalize MUST document or provide a health-warning if canonically equivalent but disjoint Unicode character sequences represent a security issue.
+h-non-normalizing	MUST NOT	[S][I] Specifications and implementations MUST NOT assume that content is in any particular normalization form.
+h-non-normalizing	MUST NOT	[I] Implementations MUST NOT alter the normalization form of content being exchanged, read, parsed, or processed except when required to do so as a side-effect of transcoding the content to a Unicode character encoding, as content might depend on the de-normalized representation.
+h-non-normalizing	MUST	[S] Specifications MUST specify that string matching takes the form of "code point-by-code point" comparison of the Unicode character sequence, or, if a specific Unicode character encoding is specified, code unit-by-code unit comparison of the sequences.
+h-non-normalizing	MUST	[S][I] Specifications that define a regular expression syntax MUST provide at least Basic Unicode Level 1 support per [ UTS18 ] and SHOULD provide Extended or Tailored (Levels 2 and 3) support.
+h-normalizing-spec	MUST	For specifications of text-based formats and protocols that define Unicode Normalization as a requirement, the following requirements apply: [S] Specifications of text-based formats and protocols that, as part of their syntax definition, require that the text be in normalized form MUST define string matching in terms of normalized string comparison and MUST define the normalized form to be NFC .
+h-normalizing-spec	MUST NOT	[S] [I] A normalizing text-processing component which receives suspect text MUST NOT perform any normalization-sensitive operations unless it has first either confirmed through inspection that the text is in normalized form or it has re-normalized the text itself.
+h-normalizing-spec	MAY	Private agreements MAY , however, be created within private systems which are not subject to these rules, but any externally observable results MUST be the same as if the rules had been obeyed.
+h-normalizing-spec	MUST	[I] A normalizing text-processing component which modifies text and performs normalization-sensitive operations MUST behave as if normalization took place after each modification, so that any subsequent normalization-sensitive operations always behave as if they were dealing with normalized text.
+h-normalizing-spec	SHOULD	[S] Specifications of text-based languages and protocols SHOULD define precisely the construct boundaries necessary to obtain a complete definition of full-normalization.
+h-normalizing-spec	SHOULD	These definitions SHOULD include at least the boundaries between syntactic content and character data as well as entity boundaries (if the language has any include mechanism) , SHOULD include any other boundary that may create denormalization when instances of the language are processed, but SHOULD NOT include character escapes designed to express arbitrary characters.
+h-normalizing-spec	SHOULD	[I] Authoring tool implementations for a formal language that does not mandate full-normalization SHOULD either prevent users from creating content with composing characters at the beginning of constructs that may be significant, such as at the beginning of an entity that will be included, immediately after a construct that causes inclusion or immediately after syntactic content, or SHOULD warn users when they do so.
+h-normalizing-spec	MUST	[S] Where operations can produce denormalized output from normalized text input, specifications of API components (functions/methods) that implement these operations MUST define whether normalization is the responsibility of the caller or the callee.
+h-normalizing-spec	MAY	Specifications MAY state that performing normalization is optional for some API components; in this case the default SHOULD be that normalization is performed, and an explicit option SHOULD be used to switch normalization off.
+h-normalizing-spec	SHOULD NOT	Specifications SHOULD NOT make the implementation of normalization optional.
+h-normalizing-spec	SHOULD	[S] Specifications that define a mechanism (for example an API or a defining language) for producing textual data object SHOULD require that the final output of this mechanism be normalized.
+h-handlingcasefolding	RECOMMENDED	[S] Case sensitive matching is RECOMMENDED as the default for new protocols and formats.
+h-handlingcasefolding	MAY	If the vocabulary of strings to be compared is limited to the Basic Latin (ASCII) subset of Unicode, ASCII case-insensitive matching MAY be used.
+h-handlingcasefolding	MUST NOT	If the vocabulary of strings to be compared is not limited, then ASCII case-insensitive matching MUST NOT be used.
+h-handlingcasefolding	MUST	Unicode case-insensitive matching MUST be applied, even if the vocabulary does not allow the full range of Unicode.
+h-handlingcasefolding	RECOMMENDED	Because the "simple" case-fold mapping removes information that can be important to forming an identity match, the "Common plus Full" (or "Unicode C+F") case fold mapping is RECOMMENDED for Unicode case-insensitive matching.
+h-handlingcasefolding	SHOULD	If user-defined identifiers are permitted, the full range of Unicode characters (limited, as appropriate, for security or interchange concerns, see [ UTR36 ]) SHOULD be allowed and Unicode case insensitivity used for identity matching.
+h-handlingcasefolding	MUST	ASCII case-insensitive matching MUST only be applied to vocabularies that are restricted to ASCII.
+h-handlingcasefolding	MUST	Unicode case-insensitivity MUST be used for all other vocabularies.
+h-handlingcasefolding	RECOMMENDED	Case sensitive matching is RECOMMENDED as the default for any new protocol or format.
+h-handlingcasefolding	MUST NOT	If the vocabulary is not restricted to ASCII or permits user-defined values that use a broader range of Unicode, ASCII case-insensitive matching MUST NOT be required.
+h-handlingcasefolding	RECOMMENDED	[S][I] The Unicode C+F case-fold form is RECOMMENDED as the case-insensitive matching for vocabularies .
+h-handlingcasefolding	MUST NOT	The Unicode C+S form MUST NOT be used for string identity matching on the Web.
+h-handlingcasefolding	RECOMMENDED	Language-sensitive case-sensitive matching in document formats and protocols is NOT RECOMMENDED because language information can be hard to obtain, verify, or manage and the resulting operations can produce results that frustrate users.
+h-handlingcasefolding	SHOULD	[C] Identifiers SHOULD use consistent case (upper, lower, mixed case) to facilitate matching, even if case-insensitive matching is supported by the format or implementation.
+h-formal-language	MUST	[S][I] Specifications and implementations that define string matching as part of the definition of a format, protocol, or formal language (which might include operations such as parsing, matching, tokenizing, etc.) MUST define the criteria and matching forms used.
+h-formal-language	MUST	These MUST be one of: Case-sensitive Unicode case-insensitive using Unicode case-folding C+F ASCII case-insensitive [S] Specifications SHOULD NOT specify case-insensitive comparison of strings.
+h-formal-language	SHOULD	[S] Specifications that specify case-insensitive comparison for non-ASCII vocabularies SHOULD specify Unicode case-folding C+F.
+h-formal-language	MAY	[S] Specifications MAY specify ASCII case-insensitive comparison for portions of a format or protocol that are restricted to an ASCII-only vocabulary.
+h-formal-language	MUST NOT	[S][I] Specifications and implementations MUST NOT specify ASCII-only case-insensitive matching for values or constructs that permit non-ASCII characters.
+h-non-normalizing-requirements	MUST	[S][I] For vocabularies and values that are not restricted to Basic Latin (ASCII), case-insensitive matching MUST specify either Unicode C+F or locale-sensitive string comparison.
+h-handlingunicodecontrols	SHOULD	Applications that do string matching SHOULD ignore Unicode formatting controls such as variation selectors; grapheme or word joiners; or other non-semantic controls.
