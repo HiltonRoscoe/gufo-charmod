@@ -1,0 +1,90 @@
+@prefix charmod: <https://hiltonroscoe.com/ns/gufo/charmod#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Citation record. Not loaded by the reasoner.
+# This module imports the citation vocabulary only. It does not import the spine,
+# gUFO, markup, or any referenced specification. A different edition is a citation.
+# Charmod-Norm has no modeledBy: this ontology does not axiomatize that draft.
+
+<https://hiltonroscoe.com/ns/gufo/charmod#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    rdfs:label "Character Model citation record"@en ;
+    rdfs:comment "Cited editions for the Recommendation of 15 February 2005. The citation vocabulary is imported here and not from the spine."@en .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#> cit:modeledEdition "Character Model for the World Wide Web 1.0: Fundamentals, W3C Recommendation 15 February 2005" .
+
+# --- other editions of this recommendation (T2) ----------------------------
+
+charmod:fundamentalsWd20030822 a markup:ReferencedPublication ;
+    rdfs:label "Character Model for the World Wide Web 1.0, Working Draft 22 August 2003"@en ;
+    cit:citedEdition "W3C Working Draft 22 August 2003" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/charmod#> ;
+    rdfs:comment "An earlier edition of the tracked recommendation. Cited, not imported."@en .
+
+charmod:fundamentalsWd19991129 a markup:ReferencedPublication ;
+    rdfs:label "Character Model for the World Wide Web, Working Draft 29 November 1999"@en ;
+    cit:citedEdition "W3C Working Draft 29 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/charmod#> ;
+    rdfs:comment "An earlier edition of the tracked recommendation. Cited, not imported."@en .
+
+# --- normalization draft (T4, recorded, not axiomatized) -------------------
+
+charmod:charmodNorm a markup:ReferencedPublication ;
+    rdfs:label "Character Model for the World Wide Web: String Matching and Searching"@en ;
+    cit:citedEdition "W3C Working Draft, undated in the Fundamentals bibliography at http://www.w3.org/TR/charmod-norm; pinned W3C Working Draft 19 November 2015" ;
+    rdfs:comment "The Recommendation bibliography names this as an informative undated Working Draft at http://www.w3.org/TR/charmod-norm. The pinned text is references/wd-charmod-norm-20151119.html, the Working Draft of 19 November 2015. No modeledBy. No normalization-form class."@en .
+
+charmod:charmodResourceIdentifiers a markup:ReferencedPublication ;
+    rdfs:label "Character Model for the World Wide Web 1.0: Resource Identifiers"@en ;
+    cit:citedEdition "W3C Candidate Recommendation, undated in the Fundamentals bibliography" ;
+    rdfs:comment "Informative reference. Not axiomatized. No modeledBy."@en .
+
+# --- normative references of the Recommendation (T4) -----------------------
+
+charmod:unicodeVersion4 a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 4, as updated"@en ;
+    cit:citedEdition "Unicode Version 4, as updated from time to time" ;
+    rdfs:comment "Normative reference. Generic latest. Citation, not an import, and not a second class of characters."@en .
+
+charmod:unicode40 a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 4.0"@en ;
+    cit:citedEdition "Unicode 4.0" ;
+    rdfs:comment "Normative reference to one published version. Citation, not an import."@en .
+
+charmod:unicode32 a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 3.2"@en ;
+    cit:citedEdition "Unicode 3.2" ;
+    rdfs:comment "Normative reference. Citation, not an import."@en .
+
+charmod:isoIec10646 a markup:InternationalStandard, markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10646:2003"@en ;
+    cit:citedEdition "ISO/IEC 10646:2003, as amended and replaced" ;
+    rdfs:comment "Normative reference. ISO/IEC 10646 has no local text in this repository. Code points are not enumerated. Citation, not an import."@en .
+
+charmod:rfc2119 a markup:IetfRfc, markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119, March 1997" ;
+    rdfs:comment "The keyword meanings used by the Recommendation. Citation. The requirement-level individuals name those keywords and do not restate the RFC."@en .
+
+charmod:rfc2045 a markup:IetfRfc, markup:ReferencedPublication ;
+    rdfs:label "RFC 2045"@en ;
+    cit:citedEdition "RFC 2045" ;
+    rdfs:comment "Normative MIME reference. Citation, not an import."@en .
+
+charmod:rfc2046 a markup:IetfRfc, markup:ReferencedPublication ;
+    rdfs:label "RFC 2046"@en ;
+    cit:citedEdition "RFC 2046" ;
+    rdfs:comment "Normative MIME reference. Citation, not an import."@en .
+
+charmod:ianaCharsetRegistry a markup:ReferencedPublication ;
+    rdfs:label "IANA charset registry"@en ;
+    cit:citedEdition "IANA charset registry, as updated" ;
+    rdfs:comment "Normative registry of encoding names. The names are not copied into classes."@en .
+
+charmod:rfc3629 a markup:IetfRfc, markup:ReferencedPublication ;
+    rdfs:label "RFC 3629"@en ;
+    cit:citedEdition "RFC 3629" ;
+    rdfs:comment "Informative UTF-8 reference. Citation, not an import."@en .

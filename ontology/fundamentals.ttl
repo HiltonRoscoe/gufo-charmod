@@ -1,0 +1,321 @@
+@prefix charmod: <https://hiltonroscoe.com/ns/gufo/charmod#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Reference rows, before any axiom. Same decisions as the spine comment.
+# gUFO and markup: import, already on the spine. This module imports the spine only.
+# Normalization Working Draft 19 November 2015: T4 citation.
+# The Recommendation bibliography names that draft without a date.
+# Recorded in the clause map. Not axiomatized.
+# No normalization-form class is declared here.
+# Resource Identifiers Candidate Recommendation: T4 citation. Not axiomatized.
+# Fundamentals Working Drafts of 22 August 2003 and 29 November 1999: T2.
+# This ontology models the Recommendation of 15 February 2005. Citation only.
+# Unicode, ISO/IEC 10646:2003, RFC 2119, the MIME RFCs, and the IANA registry: T4.
+# ISO/IEC 10646 has no local text. No owner axiom is imported from a missing repository.
+# markup:FormalLanguage, markup:NormativePublication, and markup:Constraint:
+# no owner axiom is false of the subclasses below. They are not redeclared.
+
+<https://hiltonroscoe.com/ns/gufo/charmod#fundamentals> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/charmod#> ;
+    rdfs:label "Character Model fundamentals"@en ;
+    rdfs:comment "Recommendation module. The spine imports gUFO and markup only."@en .
+
+# --- language and the three products ---------------------------------------
+
+charmod:CharacterModel a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "character model"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The rule-set the Recommendation states for characters, encodings, and strings. No owner axiom of markup:FormalLanguage is false of this class: that class has no cardinality that forces a grammar production."@en .
+
+charmod:TextSpecification a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "text specification"@en ;
+    cov:clauseNumber "2-conformance" ;
+    rdfs:comment "Particular: object, through markup:NormativePublication. Stereotype: SubKind. A protocol, format, or API specification that the character model constrains. No owner axiom of markup:NormativePublication is false of this class."@en .
+
+charmod:Software a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "software"@en ;
+    cov:clauseNumber "2-conformance" ;
+    rdfs:comment "Particular: object. Stereotype: Kind. A program that stores, interchanges, or processes text. The run of that program is an event class, separate from this program."@en .
+
+charmod:TextualContent a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "textual content"@en ;
+    cov:clauseNumber "2-conformance" ;
+    rdfs:comment "Particular: object. Stereotype: Kind. A web object that carries text. The character sequence it carries is an abstract individual, not this object."@en .
+
+charmod:ConformanceTarget a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf (
+        charmod:specificationTarget charmod:implementationTarget charmod:contentTarget ) ] ;
+    rdfs:label "conformance target"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. One of the three products a criterion can bind: specifications, software, or content."@en .
+
+charmod:specificationTarget a charmod:ConformanceTarget ;
+    rdfs:label "specifications"@en .
+
+charmod:implementationTarget a charmod:ConformanceTarget ;
+    rdfs:label "software"@en .
+
+charmod:contentTarget a charmod:ConformanceTarget ;
+    rdfs:label "content"@en .
+
+charmod:RequirementLevel a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf (
+        charmod:must charmod:mustNot charmod:should charmod:shouldNot
+        charmod:may charmod:recommended charmod:notRecommended ) ] ;
+    rdfs:label "requirement level"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A keyword level this Recommendation uses. The meanings of the keywords are RFC 2119, cited, not redefined here."@en .
+
+charmod:must a charmod:RequirementLevel ; rdfs:label "must"@en .
+charmod:mustNot a charmod:RequirementLevel ; rdfs:label "must not"@en .
+charmod:should a charmod:RequirementLevel ; rdfs:label "should"@en .
+charmod:shouldNot a charmod:RequirementLevel ; rdfs:label "should not"@en .
+charmod:may a charmod:RequirementLevel ; rdfs:label "may"@en .
+charmod:recommended a charmod:RequirementLevel ; rdfs:label "recommended"@en .
+charmod:notRecommended a charmod:RequirementLevel ; rdfs:label "not recommended"@en .
+
+charmod:ConformanceCriterion a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "conformance criterion"@en ;
+    cov:clauseNumber "2-conformance" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. One rule of the Recommendation, the same rule for every product it binds. No owner axiom of markup:Constraint is false of this class."@en .
+
+charmod:criterionId a owl:DatatypeProperty ;
+    rdfs:label "criterion id"@en ;
+    rdfs:domain charmod:ConformanceCriterion ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The criterion token, such as C014. A name of the rule, not a quality value."@en .
+
+charmod:requirementLevel a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "requirement level"@en ;
+    rdfs:domain charmod:ConformanceCriterion ;
+    rdfs:range charmod:RequirementLevel .
+
+charmod:addresses a owl:ObjectProperty ;
+    rdfs:label "addresses"@en ;
+    rdfs:domain charmod:ConformanceCriterion ;
+    rdfs:range charmod:ConformanceTarget ;
+    rdfs:comment "Binds a criterion to a conformance target."@en .
+
+# --- characters and the units that are not characters ----------------------
+
+charmod:Character a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character"@en ;
+    cov:clauseNumber "C009" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A Unicode code point in the repertoire the Recommendation adopts. It is not a glyph, a phoneme, a keystroke, or a code unit."@en .
+
+charmod:Phoneme a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "phoneme"@en ;
+    cov:clauseNumber "3-2-units-of-aural-rendering" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A unit of aural rendering. A specification must not treat it as a character."@en .
+
+charmod:Glyph a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "glyph"@en ;
+    cov:clauseNumber "C001" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A unit of visual rendering. A specification must not treat it as a character."@en .
+
+charmod:Keystroke a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "keystroke"@en ;
+    cov:clauseNumber "C004" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A unit of input. A specification must not treat it as a character."@en .
+
+charmod:CodeUnit a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "code unit"@en ;
+    cov:clauseNumber "C008" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A unit of storage in a character encoding. A specification must not treat it as a character."@en .
+
+charmod:CollationUnit a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "collation unit"@en ;
+    cov:clauseNumber "C005" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A unit of sorting or searching. One character may be a collation unit, and several characters may form one, so this class is not a subclass of charmod:Character and is not disjoint with it."@en .
+
+charmod:GraphemeCluster a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "grapheme cluster"@en ;
+    cov:clauseNumber "def-grapheme-string" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A user-perceived character, which may be one code point or several. It is not a subclass of charmod:Character."@en .
+
+charmod:PrivateUseCodePoint a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf charmod:Character ;
+    rdfs:label "private-use code point"@en ;
+    cov:clauseNumber "C033" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A character the coded character set reserves for private agreement."@en .
+
+charmod:CompatibilityCharacter a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf charmod:Character ;
+    rdfs:label "compatibility character"@en ;
+    cov:clauseNumber "C048" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A character encoded for compatibility with an earlier repertoire. Syntactic tokens should stay outside this class."@en .
+
+charmod:Character owl:disjointWith charmod:Phoneme, charmod:Glyph, charmod:Keystroke, charmod:CodeUnit .
+charmod:Phoneme owl:disjointWith charmod:Glyph, charmod:Keystroke, charmod:CodeUnit .
+charmod:Glyph owl:disjointWith charmod:Keystroke, charmod:CodeUnit .
+charmod:Keystroke owl:disjointWith charmod:CodeUnit .
+
+charmod:LogicalOrder a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "logical order"@en ;
+    cov:clauseNumber "C002" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The rule that stored and interchanged text follows the order of characters, including when the display order differs."@en .
+
+# --- encodings --------------------------------------------------------------
+
+charmod:CharacterEncoding a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:QualityValue ;
+    rdfs:label "character encoding"@en ;
+    cov:clauseNumber "4-1-character-encoding" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A mapping between characters and a stored representation. It is the value of an identified encoding, not the quality that inheres in the content."@en .
+
+charmod:CharacterEncodingForm a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf charmod:CharacterEncoding ;
+    rdfs:label "character encoding form"@en ;
+    cov:clauseNumber "4-1-character-encoding" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A mapping from characters to code units."@en .
+
+charmod:CharacterEncodingScheme a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf charmod:CharacterEncoding ;
+    rdfs:label "character encoding scheme"@en ;
+    cov:clauseNumber "4-1-character-encoding" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A mapping from code units to bytes."@en .
+
+charmod:CharacterEncodingForm owl:disjointWith charmod:CharacterEncodingScheme .
+
+charmod:UnicodeEncodingForm a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf charmod:CharacterEncodingForm ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( charmod:utf8 charmod:utf16 charmod:utf32 ) ] ;
+    rdfs:label "Unicode encoding form"@en ;
+    cov:clauseNumber "C017" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. UTF-8, UTF-16, or UTF-32. When a specification mandates one encoding, the encoding is one of these three."@en .
+
+charmod:utf8 a charmod:UnicodeEncodingForm ; rdfs:label "UTF-8"@en .
+charmod:utf16 a charmod:UnicodeEncodingForm ; rdfs:label "UTF-16"@en .
+charmod:utf32 a charmod:UnicodeEncodingForm ; rdfs:label "UTF-32"@en .
+
+charmod:LegacyEncoding a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf charmod:CharacterEncoding ;
+    rdfs:label "legacy encoding"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A character encoding that is not a Unicode encoding form. The IANA registry names these encodings. This class does not copy that registry."@en .
+
+charmod:LegacyEncoding owl:disjointWith charmod:UnicodeEncodingForm .
+
+charmod:IdentifiedEncoding a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty gufo:inheresIn ;
+            owl:someValuesFrom charmod:TextualContent ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty charmod:hasEncoding ;
+            owl:someValuesFrom charmod:CharacterEncoding ] ;
+    rdfs:label "identified encoding"@en ;
+    cov:clauseNumber "C078" , "C018" ;
+    rdfs:comment "Particular: quality. Stereotype: Kind. The character encoding of a textual content. The value is a charmod:CharacterEncoding individual, through charmod:hasEncoding."@en .
+
+charmod:hasEncoding a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue ;
+    rdfs:domain charmod:IdentifiedEncoding ;
+    rdfs:range charmod:CharacterEncoding ;
+    rdfs:label "has encoding"@en ;
+    rdfs:comment "Relates an identified encoding to the character-encoding individual that is its value."@en .
+
+# --- events: the run, not the program --------------------------------------
+
+charmod:Transcoding a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "transcoding"@en ;
+    cov:clauseNumber "Unicode_Encoding_Form" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which a coded sequence in one character encoding is converted to a coded sequence in another. The program that performs it is charmod:Software."@en .
+
+charmod:decodesFrom a owl:ObjectProperty ;
+    rdfs:label "decodes from"@en ;
+    rdfs:domain charmod:Transcoding ;
+    rdfs:range charmod:CharacterEncoding .
+
+charmod:encodesTo a owl:ObjectProperty ;
+    rdfs:label "encodes to"@en ;
+    rdfs:domain charmod:Transcoding ;
+    rdfs:range charmod:CharacterEncoding .
+
+charmod:ReferenceProcessing a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "reference processing"@en ;
+    cov:clauseNumber "def-transcoding" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which received text is interpreted as Unicode characters, whichever encoding carried the bytes, and later output is encoded again. The receiver program is not this event."@en .
+
+charmod:StringIndexing a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "string indexing"@en ;
+    cov:clauseNumber "def-grapheme-string" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which positions in a string are chosen by counting one unit. The unit is an indexing basis, not the event."@en .
+
+charmod:IndexingBasis a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf (
+        charmod:characterBasis charmod:codeUnitBasis charmod:graphemeBasis charmod:byteBasis ) ] ;
+    rdfs:label "indexing basis"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The unit a string index counts."@en .
+
+charmod:characterBasis a charmod:IndexingBasis ; rdfs:label "character basis"@en .
+charmod:codeUnitBasis a charmod:IndexingBasis ; rdfs:label "code-unit basis"@en .
+charmod:graphemeBasis a charmod:IndexingBasis ; rdfs:label "grapheme-cluster basis"@en .
+charmod:byteBasis a charmod:IndexingBasis ; rdfs:label "byte basis"@en .
+
+charmod:counts a owl:ObjectProperty ;
+    rdfs:label "counts"@en ;
+    rdfs:domain charmod:StringIndexing ;
+    rdfs:range charmod:IndexingBasis .
+
+# --- strings and escapes ----------------------------------------------------
+
+charmod:CharacterString a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character string"@en ;
+    cov:clauseNumber "6-1-string-concepts" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A sequence of characters. It is not a sequence of bytes or code units."@en .
+
+charmod:CodeUnitString a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "code-unit string"@en ;
+    cov:clauseNumber "6-1-string-concepts" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A sequence of code units. It is not a character string."@en .
+
+charmod:ByteString a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf charmod:CodeUnitString ;
+    rdfs:label "byte string"@en ;
+    cov:clauseNumber "6-1-string-concepts" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A sequence of bytes. Specifications should not define a string as this class."@en .
+
+charmod:CharacterString owl:disjointWith charmod:CodeUnitString, charmod:ByteString .
+
+charmod:CharacterEscape a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "character escape"@en ;
+    cov:clauseNumber "C068" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A rule that lets a character sequence stand for a character. The sequence that spells the escape is charmod:EscapeSequence. Both ends are abstract individuals, so the rule is not a relator: a relator mediates endurants. The spelling is not the rule."@en .
+
+charmod:EscapeSequence a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf charmod:CharacterString ;
+    rdfs:label "escape sequence"@en ;
+    cov:clauseNumber "C068" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The character string that spells a character escape. It is not the escape rule."@en .
+
+charmod:CharacterEscape owl:disjointWith charmod:EscapeSequence .
+
+charmod:RepertoireReference a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "repertoire reference"@en ;
+    cov:clauseNumber "C057" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The rule for how a specification points at Unicode or ISO/IEC 10646. A generic reference tracks the edition available when the specification is published, so characters allocated later remain usable. ISO/IEC 10646 has no local text in this repository, and this class does not enumerate code points."@en .

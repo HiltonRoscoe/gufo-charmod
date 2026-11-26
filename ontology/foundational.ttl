@@ -1,0 +1,49 @@
+@prefix charmod: <https://hiltonroscoe.com/ns/gufo/charmod#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Character Model spine"@en ;
+    rdfs:comment """
+        Spine of the Character Model for the World Wide Web 1.0: Fundamentals,
+        W3C Recommendation 15 February 2005. gUFO and markup are imported.
+        No other ontology is imported. This file declares no domain class.
+        Domain classes are in ontology/fundamentals.ttl. The queue edge is markup.
+
+        Reference rows, before any axiom of a construct. The same rows are
+        repeated in the fundamentals module comment.
+
+        gUFO. Import. http://purl.org/nemo/gufo#
+        markup. Import. https://hiltonroscoe.com/ns/gufo/markup#
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in that namespace.
+
+        Normalization Working Draft. T4. Citation. Recorded. Not axiomatized.
+        The Recommendation bibliography names an undated Working Draft.
+        The pinned text is the Working Draft of 19 November 2015.
+        Resource Identifiers is a Candidate Recommendation in the informative
+        references. T4. Citation. Not axiomatized.
+        Fundamentals Working Drafts of 22 August 2003 and 29 November 1999.
+        T2. This ontology models the Recommendation of 15 February 2005.
+        Citation, both edition strings, no import.
+        Unicode Version 4 as updated, Unicode 4.0, Unicode 3.2, ISO/IEC 10646:2003,
+        RFC 2119, RFC 2045, RFC 2046, and the IANA charset registry. T4.
+        No ontology is imported. ISO/IEC 10646 has no local text here.
+        The citation-record module is ontology/references.ttl. It imports
+        https://hiltonroscoe.com/ns/gufo/citation# . This spine does not.
+
+        Follow gufo-harness/docs/gufo-use-rules.md. Do not paste specification text.
+        charmod:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+charmod:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

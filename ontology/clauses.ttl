@@ -1,0 +1,755 @@
+@prefix charmod: <https://hiltonroscoe.com/ns/gufo/charmod#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#clauses> a owl:Ontology ;
+    dc:title "Character Model clause manifest"@en ;
+    rdfs:comment "Section ids are the extractor ids of the pinned Recommendation and the pinned normalization Working Draft. Leaf ids are those with no child section, plus a parent whose opening has a provision row. Not part of the reasoned ontology."@en .
+
+charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals a cov:Clause ;
+    cov:clauseNumber "character-model-for-the-world-wide-web-1-0-fundamentals" ;
+    cov:clauseTitle "Character Model for the World Wide Web 1.0: Fundamentals"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "Character Model for the World Wide Web 1.0: Fundamentals"@en .
+
+charmod:Clause-w3c-recommendation-15-february-2005 a cov:Clause ;
+    cov:clauseNumber "w3c-recommendation-15-february-2005" ;
+    cov:clauseTitle "W3C Recommendation 15 February 2005"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "W3C Recommendation 15 February 2005"@en .
+
+charmod:Clause-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "Abstract"@en .
+
+charmod:Clause-status-of-this-document a cov:Clause ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:clauseTitle "Status of this Document"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "Status of this Document"@en .
+
+charmod:Clause-table-of-contents a cov:Clause ;
+    cov:clauseNumber "table-of-contents" ;
+    cov:clauseTitle "Table of Contents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "Table of Contents"@en .
+
+charmod:Clause-appendices a cov:Clause ;
+    cov:clauseNumber "appendices" ;
+    cov:clauseTitle "Appendices"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-table-of-contents ;
+    rdfs:label "Appendices"@en .
+
+charmod:Clause-1-introduction a cov:Clause ;
+    cov:clauseNumber "1-introduction" ;
+    cov:clauseTitle "1 Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "1 Introduction"@en .
+
+charmod:Clause-1-1-goals-and-scope a cov:Clause ;
+    cov:clauseNumber "1-1-goals-and-scope" ;
+    cov:clauseTitle "1.1 Goals and Scope"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-1-introduction ;
+    rdfs:label "1.1 Goals and Scope"@en .
+
+charmod:Clause-1-2-background a cov:Clause ;
+    cov:clauseNumber "1-2-background" ;
+    cov:clauseTitle "1.2 Background"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-1-introduction ;
+    rdfs:label "1.2 Background"@en .
+
+charmod:Clause-def-legacyEnc a cov:Clause ;
+    cov:clauseNumber "def-legacyEnc" ;
+    cov:clauseTitle "1.3 Terminology and Notation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-1-introduction ;
+    rdfs:label "1.3 Terminology and Notation"@en .
+
+charmod:Clause-2-conformance a cov:Clause ;
+    cov:clauseNumber "2-conformance" ;
+    cov:clauseTitle "2 Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "2 Conformance"@en .
+
+charmod:Clause-3-perceptions-of-characters a cov:Clause ;
+    cov:clauseNumber "3-perceptions-of-characters" ;
+    cov:clauseTitle "3 Perceptions of Characters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "3 Perceptions of Characters"@en .
+
+charmod:Clause-3-1-introduction a cov:Clause ;
+    cov:clauseNumber "3-1-introduction" ;
+    cov:clauseTitle "3.1 Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-3-perceptions-of-characters ;
+    rdfs:label "3.1 Introduction"@en .
+
+charmod:Clause-3-2-units-of-aural-rendering a cov:Clause ;
+    cov:clauseNumber "3-2-units-of-aural-rendering" ;
+    cov:clauseTitle "3.2 Units of aural rendering"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-3-perceptions-of-characters ;
+    rdfs:label "3.2 Units of aural rendering"@en .
+
+charmod:Clause-C001 a cov:Clause ;
+    cov:clauseNumber "C001" ;
+    cov:clauseTitle "3.3 Units of visual rendering"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-3-perceptions-of-characters ;
+    rdfs:label "3.3 Units of visual rendering"@en .
+
+charmod:Clause-C002 a cov:Clause ;
+    cov:clauseNumber "C002" ;
+    cov:clauseTitle "3.3.1 Visual Rendering and Logical Order"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C001 ;
+    rdfs:label "3.3.1 Visual Rendering and Logical Order"@en .
+
+charmod:Clause-C004 a cov:Clause ;
+    cov:clauseNumber "C004" ;
+    cov:clauseTitle "3.4 Units of input"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-3-perceptions-of-characters ;
+    rdfs:label "3.4 Units of input"@en .
+
+charmod:Clause-C005 a cov:Clause ;
+    cov:clauseNumber "C005" ;
+    cov:clauseTitle "3.5 Units of collation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-3-perceptions-of-characters ;
+    rdfs:label "3.5 Units of collation"@en .
+
+charmod:Clause-C008 a cov:Clause ;
+    cov:clauseNumber "C008" ;
+    cov:clauseTitle "3.6 Units of storage"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-3-perceptions-of-characters ;
+    rdfs:label "3.6 Units of storage"@en .
+
+charmod:Clause-C009 a cov:Clause ;
+    cov:clauseNumber "C009" ;
+    cov:clauseTitle "3.7 Summary"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-3-perceptions-of-characters ;
+    rdfs:label "3.7 Summary"@en .
+
+charmod:Clause-C067 a cov:Clause ;
+    cov:clauseNumber "C067" ;
+    cov:clauseTitle "4 Digital Encoding of Characters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "4 Digital Encoding of Characters"@en .
+
+charmod:Clause-4-1-character-encoding a cov:Clause ;
+    cov:clauseNumber "4-1-character-encoding" ;
+    cov:clauseTitle "4.1 Character Encoding"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C067 ;
+    rdfs:label "4.1 Character Encoding"@en .
+
+charmod:Clause-Unicode_Encoding_Form a cov:Clause ;
+    cov:clauseNumber "Unicode_Encoding_Form" ;
+    cov:clauseTitle "4.2 Transcoding"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C067 ;
+    rdfs:label "4.2 Transcoding"@en .
+
+charmod:Clause-def-transcoding a cov:Clause ;
+    cov:clauseNumber "def-transcoding" ;
+    cov:clauseTitle "4.3 Reference Processing Model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C067 ;
+    rdfs:label "4.3 Reference Processing Model"@en .
+
+charmod:Clause-C078 a cov:Clause ;
+    cov:clauseNumber "C078" ;
+    cov:clauseTitle "4.4 Choice and Identification of Character Encodings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C067 ;
+    rdfs:label "4.4 Choice and Identification of Character Encodings"@en .
+
+charmod:Clause-C017 a cov:Clause ;
+    cov:clauseNumber "C017" ;
+    cov:clauseTitle "4.4.1 Mandating a unique character encoding"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C078 ;
+    rdfs:label "4.4.1 Mandating a unique character encoding"@en .
+
+charmod:Clause-C018 a cov:Clause ;
+    cov:clauseNumber "C018" ;
+    cov:clauseTitle "4.4.2 Character encoding identification"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C078 ;
+    rdfs:label "4.4.2 Character encoding identification"@en .
+
+charmod:Clause-C033 a cov:Clause ;
+    cov:clauseNumber "C033" ;
+    cov:clauseTitle "4.5 Private use code points"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C067 ;
+    rdfs:label "4.5 Private use code points"@en .
+
+charmod:Clause-C068 a cov:Clause ;
+    cov:clauseNumber "C068" ;
+    cov:clauseTitle "4.6 Character Escaping"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C067 ;
+    rdfs:label "4.6 Character Escaping"@en .
+
+charmod:Clause-C048 a cov:Clause ;
+    cov:clauseNumber "C048" ;
+    cov:clauseTitle "5 Compatibility and Formatting Characters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "5 Compatibility and Formatting Characters"@en .
+
+charmod:Clause-C050 a cov:Clause ;
+    cov:clauseNumber "C050" ;
+    cov:clauseTitle "6 Strings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "6 Strings"@en .
+
+charmod:Clause-6-1-string-concepts a cov:Clause ;
+    cov:clauseNumber "6-1-string-concepts" ;
+    cov:clauseTitle "6.1 String concepts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C050 ;
+    rdfs:label "6.1 String concepts"@en .
+
+charmod:Clause-def-grapheme-string a cov:Clause ;
+    cov:clauseNumber "def-grapheme-string" ;
+    cov:clauseTitle "6.2 String indexing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C050 ;
+    rdfs:label "6.2 String indexing"@en .
+
+charmod:Clause-C057 a cov:Clause ;
+    cov:clauseNumber "C057" ;
+    cov:clauseTitle "7 Referencing the Unicode Standard and ISO/IEC 10646"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "7 Referencing the Unicode Standard and ISO/IEC 10646"@en .
+
+charmod:Clause-C065 a cov:Clause ;
+    cov:clauseNumber "C065" ;
+    cov:clauseTitle "A References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "A References"@en .
+
+charmod:Clause-a-1-normative-references a cov:Clause ;
+    cov:clauseNumber "a-1-normative-references" ;
+    cov:clauseTitle "A.1 Normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C065 ;
+    rdfs:label "A.1 Normative References"@en .
+
+charmod:Clause-unicode40 a cov:Clause ;
+    cov:clauseNumber "unicode40" ;
+    cov:clauseTitle "A.2 Other References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-C065 ;
+    rdfs:label "A.2 Other References"@en .
+
+charmod:Clause-xpath a cov:Clause ;
+    cov:clauseNumber "xpath" ;
+    cov:clauseTitle "B Examples of Characters, Keystrokes and Glyphs (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "B Examples of Characters, Keystrokes and Glyphs (Non-Normative)"@en .
+
+charmod:Clause-sec-CharExamplesA5 a cov:Clause ;
+    cov:clauseNumber "sec-CharExamplesA5" ;
+    cov:clauseTitle "C Example text (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "C Example text (Non-Normative)"@en .
+
+charmod:Clause-tamil a cov:Clause ;
+    cov:clauseNumber "tamil" ;
+    cov:clauseTitle "D List of conformance criteria (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "D List of conformance criteria (Non-Normative)"@en .
+
+charmod:Clause-req-checklist a cov:Clause ;
+    cov:clauseNumber "req-checklist" ;
+    cov:clauseTitle "E Changes since the Proposed Recommendation (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "E Changes since the Proposed Recommendation (Non-Normative)"@en .
+
+charmod:Clause-f-acknowledgements-non-normative a cov:Clause ;
+    cov:clauseNumber "f-acknowledgements-non-normative" ;
+    cov:clauseTitle "F Acknowledgements (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-character-model-for-the-world-wide-web-1-0-fundamentals ;
+    rdfs:label "F Acknowledgements (Non-Normative)"@en .
+
+charmod:Clause-title a cov:Clause ;
+    cov:clauseNumber "title" ;
+    cov:clauseTitle "Character Model for the World Wide Web: String Matching and Searching"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "Character Model for the World Wide Web: String Matching and Searching"@en .
+
+charmod:Clause-w3c-working-draft-19-november-2015 a cov:Clause ;
+    cov:clauseNumber "w3c-working-draft-19-november-2015" ;
+    cov:clauseTitle "W3C Working Draft 19 November 2015"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-title ;
+    rdfs:label "W3C Working Draft 19 November 2015"@en .
+
+charmod:Clause-h-abstract a cov:Clause ;
+    cov:clauseNumber "h-abstract" ;
+    cov:clauseTitle "Abstract"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-title ;
+    rdfs:label "Abstract"@en .
+
+charmod:Clause-h-sotd a cov:Clause ;
+    cov:clauseNumber "h-sotd" ;
+    cov:clauseTitle "Status of This Document"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-title ;
+    rdfs:label "Status of This Document"@en .
+
+charmod:Clause-h-toc a cov:Clause ;
+    cov:clauseNumber "h-toc" ;
+    cov:clauseTitle "Table of Contents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-title ;
+    rdfs:label "Table of Contents"@en .
+
+charmod:Clause-h-intro a cov:Clause ;
+    cov:clauseNumber "h-intro" ;
+    cov:clauseTitle "1. Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause charmod:Clause-title ;
+    rdfs:label "1. Introduction"@en .
+
+charmod:Clause-h-goals a cov:Clause ;
+    cov:clauseNumber "h-goals" ;
+    cov:clauseTitle "1.1 Goals and Scope"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-intro ;
+    rdfs:label "1.1 Goals and Scope"@en .
+
+charmod:Clause-h-structure a cov:Clause ;
+    cov:clauseNumber "h-structure" ;
+    cov:clauseTitle "1.2 Structure of this Document"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-intro ;
+    rdfs:label "1.2 Structure of this Document"@en .
+
+charmod:Clause-h-background a cov:Clause ;
+    cov:clauseNumber "h-background" ;
+    cov:clauseTitle "1.3 Background"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-intro ;
+    rdfs:label "1.3 Background"@en .
+
+charmod:Clause-h-terminology a cov:Clause ;
+    cov:clauseNumber "h-terminology" ;
+    cov:clauseTitle "1.4 Terminology and Notation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-intro ;
+    rdfs:label "1.4 Terminology and Notation"@en .
+
+charmod:Clause-h-conformance a cov:Clause ;
+    cov:clauseNumber "h-conformance" ;
+    cov:clauseTitle "1.5 Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-intro ;
+    rdfs:label "1.5 Conformance"@en .
+
+charmod:Clause-conformance-1 a cov:Clause ;
+    cov:clauseNumber "conformance-1" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-intro ;
+    rdfs:label "Conformance"@en .
+
+charmod:Clause-h-problemstatement a cov:Clause ;
+    cov:clauseNumber "h-problemstatement" ;
+    cov:clauseTitle "2. The String Matching Problem"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause charmod:Clause-title ;
+    rdfs:label "2. The String Matching Problem"@en .
+
+charmod:Clause-h-definitioncasefolding a cov:Clause ;
+    cov:clauseNumber "h-definitioncasefolding" ;
+    cov:clauseTitle "2.1 Case Folding"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-problemstatement ;
+    rdfs:label "2.1 Case Folding"@en .
+
+charmod:Clause-h-unicodenormalization a cov:Clause ;
+    cov:clauseNumber "h-unicodenormalization" ;
+    cov:clauseTitle "2.2 Unicode Normalization"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause charmod:Clause-h-problemstatement ;
+    rdfs:label "2.2 Unicode Normalization"@en .
+
+charmod:Clause-h-canonical_compatibility a cov:Clause ;
+    cov:clauseNumber "h-canonical_compatibility" ;
+    cov:clauseTitle "2.2.1 Canonical vs. Compatibility Equivalence"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-unicodenormalization ;
+    rdfs:label "2.2.1 Canonical vs. Compatibility Equivalence"@en .
+
+charmod:Clause-h-composition_decomposition a cov:Clause ;
+    cov:clauseNumber "h-composition_decomposition" ;
+    cov:clauseTitle "2.2.2 Composition vs. Decomposition"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-unicodenormalization ;
+    rdfs:label "2.2.2 Composition vs. Decomposition"@en .
+
+charmod:Clause-h-normalization_forms a cov:Clause ;
+    cov:clauseNumber "h-normalization_forms" ;
+    cov:clauseTitle "2.2.3 Unicode Normalization Forms"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-unicodenormalization ;
+    rdfs:label "2.2.3 Unicode Normalization Forms"@en .
+
+charmod:Clause-h-characterescapes a cov:Clause ;
+    cov:clauseNumber "h-characterescapes" ;
+    cov:clauseTitle "2.3 Character Escapes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-problemstatement ;
+    rdfs:label "2.3 Character Escapes"@en .
+
+charmod:Clause-h-unicodecontrols a cov:Clause ;
+    cov:clauseNumber "h-unicodecontrols" ;
+    cov:clauseTitle "2.4 Unicode Controls and Invisible Markers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-problemstatement ;
+    rdfs:label "2.4 Unicode Controls and Invisible Markers"@en .
+
+charmod:Clause-h-legacycharacterencoding a cov:Clause ;
+    cov:clauseNumber "h-legacycharacterencoding" ;
+    cov:clauseTitle "2.5 Legacy Character Encodings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-problemstatement ;
+    rdfs:label "2.5 Legacy Character Encodings"@en .
+
+charmod:Clause-h-otherequivalences a cov:Clause ;
+    cov:clauseNumber "h-otherequivalences" ;
+    cov:clauseTitle "2.6 Other Types of Equivalence"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-problemstatement ;
+    rdfs:label "2.6 Other Types of Equivalence"@en .
+
+charmod:Clause-h-identitymatching a cov:Clause ;
+    cov:clauseNumber "h-identitymatching" ;
+    cov:clauseTitle "3. String Matching of Syntactic Content in Document Formats and Protocols"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause charmod:Clause-title ;
+    rdfs:label "3. String Matching of Syntactic Content in Document Formats and Protocols"@en .
+
+charmod:Clause-h-matchingalgorithm a cov:Clause ;
+    cov:clauseNumber "h-matchingalgorithm" ;
+    cov:clauseTitle "3.1 The Matching Algorithm"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-identitymatching ;
+    rdfs:label "3.1 The Matching Algorithm"@en .
+
+charmod:Clause-h-convertingtocommonunicodeform a cov:Clause ;
+    cov:clauseNumber "h-convertingtocommonunicodeform" ;
+    cov:clauseTitle "3.2 Converting to a Common Unicode Form"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-identitymatching ;
+    rdfs:label "3.2 Converting to a Common Unicode Form"@en .
+
+charmod:Clause-h-choice-of-normalization-form a cov:Clause ;
+    cov:clauseNumber "h-choice-of-normalization-form" ;
+    cov:clauseTitle "3.2.1 Choice of Normalization Form"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-convertingtocommonunicodeform ;
+    rdfs:label "3.2.1 Choice of Normalization Form"@en .
+
+charmod:Clause-h-content-reqs a cov:Clause ;
+    cov:clauseNumber "h-content-reqs" ;
+    cov:clauseTitle "3.2.2 Requirements for Resources"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-convertingtocommonunicodeform ;
+    rdfs:label "3.2.2 Requirements for Resources"@en .
+
+charmod:Clause-h-non-normalizing a cov:Clause ;
+    cov:clauseNumber "h-non-normalizing" ;
+    cov:clauseTitle "3.2.3 Non-Normalizing Specification Requirements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-convertingtocommonunicodeform ;
+    rdfs:label "3.2.3 Non-Normalizing Specification Requirements"@en .
+
+charmod:Clause-h-normalizing-spec a cov:Clause ;
+    cov:clauseNumber "h-normalizing-spec" ;
+    cov:clauseTitle "3.2.4 Unicode Normalizing Specification Requirements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-convertingtocommonunicodeform ;
+    rdfs:label "3.2.4 Unicode Normalizing Specification Requirements"@en .
+
+charmod:Clause-h-expandingcharacterescapes a cov:Clause ;
+    cov:clauseNumber "h-expandingcharacterescapes" ;
+    cov:clauseTitle "3.3 Expanding Character Escapes and Includes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-identitymatching ;
+    rdfs:label "3.3 Expanding Character Escapes and Includes"@en .
+
+charmod:Clause-h-handlingcasefolding a cov:Clause ;
+    cov:clauseNumber "h-handlingcasefolding" ;
+    cov:clauseTitle "3.4 Handling Case Folding"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-identitymatching ;
+    rdfs:label "3.4 Handling Case Folding"@en .
+
+charmod:Clause-h-formal-language a cov:Clause ;
+    cov:clauseNumber "h-formal-language" ;
+    cov:clauseTitle "3.4.1 Requirements for Specifications"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-handlingcasefolding ;
+    rdfs:label "3.4.1 Requirements for Specifications"@en .
+
+charmod:Clause-h-non-normalizing-requirements a cov:Clause ;
+    cov:clauseNumber "h-non-normalizing-requirements" ;
+    cov:clauseTitle "3.4.2 Non-Normalizing Specification Requirements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-handlingcasefolding ;
+    rdfs:label "3.4.2 Non-Normalizing Specification Requirements"@en .
+
+charmod:Clause-h-handlingunicodecontrols a cov:Clause ;
+    cov:clauseNumber "h-handlingunicodecontrols" ;
+    cov:clauseTitle "3.5 Handling Unicode Controls and Invisible Markers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-identitymatching ;
+    rdfs:label "3.5 Handling Unicode Controls and Invisible Markers"@en .
+
+charmod:Clause-h-searching a cov:Clause ;
+    cov:clauseNumber "h-searching" ;
+    cov:clauseTitle "4. String Searching in Natural Language Content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause charmod:Clause-title ;
+    rdfs:label "4. String Searching in Natural Language Content"@en .
+
+charmod:Clause-h-searchingconsiderations a cov:Clause ;
+    cov:clauseNumber "h-searchingconsiderations" ;
+    cov:clauseTitle "4.1 Considerations for Matching Natural Language Content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-searching ;
+    rdfs:label "4.1 Considerations for Matching Natural Language Content"@en .
+
+charmod:Clause-changeLog a cov:Clause ;
+    cov:clauseNumber "changeLog" ;
+    cov:clauseTitle "5. Changes Since the Last Published Version"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-title ;
+    rdfs:label "5. Changes Since the Last Published Version"@en .
+
+charmod:Clause-Acknowledgements a cov:Clause ;
+    cov:clauseNumber "Acknowledgements" ;
+    cov:clauseTitle "6. Acknowledgements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-title ;
+    rdfs:label "6. Acknowledgements"@en .
+
+charmod:Clause-h-references a cov:Clause ;
+    cov:clauseNumber "h-references" ;
+    cov:clauseTitle "A. References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause charmod:Clause-title ;
+    rdfs:label "A. References"@en .
+
+charmod:Clause-h-normative-references a cov:Clause ;
+    cov:clauseNumber "h-normative-references" ;
+    cov:clauseTitle "A.1 Normative references"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-references ;
+    rdfs:label "A.1 Normative references"@en .
+
+charmod:Clause-h-informative-references a cov:Clause ;
+    cov:clauseNumber "h-informative-references" ;
+    cov:clauseTitle "A.2 Informative references"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause charmod:Clause-h-references ;
+    rdfs:label "A.2 Informative references"@en .
+
