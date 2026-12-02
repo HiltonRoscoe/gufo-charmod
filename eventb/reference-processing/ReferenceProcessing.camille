@@ -1,0 +1,28 @@
+machine ReferenceProcessing /* Abstract machine for the reference processing model, clause def-transcoding. One step leaves the textual object known, interpreted as Unicode characters, or encoded for output. The concrete machine orders those outcomes. Heuristic detection is not an event. */
+
+sees CharmodReferenceProcessing
+
+variables
+  phase /* Current reference-processing phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ received
+  end
+
+  event step /* Nondeterministic step of charmod:ReferenceProcessing. The concrete events pick one after-value. */
+  any c e s
+  where
+  @grd_phase phase∈{received,known,unicode}
+  @grd_c c∈Content
+  @grd_e e∈Encoding
+  @grd_s s∈Software
+  then
+  @act_phase phase:∈{known,unicode,encoded}
+  end
+
+end

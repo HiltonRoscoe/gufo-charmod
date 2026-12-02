@@ -1,0 +1,35 @@
+machine StringIndexing_flag /* Superposition. phase is retained. indexedFlag is the machine view of a position having been selected. The gluing invariant is phase = indexed exactly when indexedFlag is TRUE. */
+
+refines StringIndexing
+
+sees CharmodStringIndexing
+
+variables
+  phase /* Retained from StringIndexing. */
+  indexedFlag /* A boundary position has been selected. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag indexedFlag∈BOOL
+  @glue phase=indexed⇔indexedFlag=TRUE /* Gluing invariant. Indexed is exactly a selected boundary. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_flag indexedFlag ≔ FALSE
+  end
+
+  event index /* Same guards as the abstract event. Sets the flag as the phase becomes indexed. */
+  refines index
+  any basis program
+  where
+  @grd_phase phase=idle
+  @grd_basis basis∈Basis
+  @grd_program program∈Software
+  then
+  @act_phase phase ≔ indexed
+  @act_flag indexedFlag ≔ TRUE
+  end
+
+end

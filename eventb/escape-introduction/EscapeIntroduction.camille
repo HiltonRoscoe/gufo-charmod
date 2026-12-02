@@ -1,0 +1,28 @@
+machine EscapeIntroduction /* Abstract machine for introducing a character escape, clause C068. A literal character becomes an escape sequence. The two reasons in the introduction of the clause are concrete guards of this event. */
+
+sees CharmodEscapeIntroduction
+
+variables
+  phase /* Current introduction phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ literal
+  end
+
+  event introduce /* The character is written as an escape sequence. The sequence is not the character and not the rule. */
+  any rule seq ch
+  where
+  @grd_phase phase=literal
+  @grd_rule rule∈Rule
+  @grd_seq seq∈Sequence
+  @grd_ch ch∈Character
+  then
+  @act_phase phase ≔ escaped
+  end
+
+end

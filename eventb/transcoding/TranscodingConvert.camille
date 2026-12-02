@@ -1,0 +1,29 @@
+machine TranscodingConvert /* Abstract machine for clause Unicode_Encoding_Form. charmod:Transcoding converts a coded sequence from one character encoding to another. Reordering is not an after-state of this event. */
+
+sees CharmodTranscoding
+
+variables
+  phase /* Current transcoding phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event transcode /* The sequence is in the target encoding. source and target stay distinct individuals, and neither is the event. */
+  any source target program
+  where
+  @grd_phase phase=pending
+  @grd_source source∈Encoding
+  @grd_target target∈Encoding
+  @grd_program program∈Software
+  @grd_other source≠target
+  then
+  @act_phase phase ≔ converted
+  end
+
+end

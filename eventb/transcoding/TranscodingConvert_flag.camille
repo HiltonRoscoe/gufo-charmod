@@ -1,0 +1,37 @@
+machine TranscodingConvert_flag /* Superposition. phase is retained. convertedFlag is the machine view of the target encoding having been reached. The gluing invariant is phase = converted exactly when convertedFlag is TRUE. */
+
+refines TranscodingConvert
+
+sees CharmodTranscoding
+
+variables
+  phase /* Retained from TranscodingConvert. */
+  convertedFlag /* The coded sequence is in the target encoding. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag convertedFlag∈BOOL
+  @glue phase=converted⇔convertedFlag=TRUE /* Gluing invariant. Converted is exactly a completed transcoding. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag convertedFlag ≔ FALSE
+  end
+
+  event transcode /* Same guards as the abstract event. Sets the flag as the phase becomes converted. */
+  refines transcode
+  any source target program
+  where
+  @grd_phase phase=pending
+  @grd_source source∈Encoding
+  @grd_target target∈Encoding
+  @grd_program program∈Software
+  @grd_other source≠target
+  then
+  @act_phase phase ≔ converted
+  @act_flag convertedFlag ≔ TRUE
+  end
+
+end
