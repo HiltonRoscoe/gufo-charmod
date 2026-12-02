@@ -1,0 +1,53 @@
+machine EscapeIntroduction_flag /* Superposition. phase is retained. introduced is the machine view of an escape having been written. The two concrete events strengthen the abstract guard with the two reasons the edition gives. */
+
+refines EscapeIntroduction
+
+sees CharmodEscapeIntroduction
+
+variables
+  phase /* Retained from EscapeIntroduction. */
+  introduced /* An escape sequence has been written for the character. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag introduced∈BOOL
+  @glue phase=escaped⇔introduced=TRUE /* Gluing invariant. Escaped is exactly an introduced escape sequence. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ literal
+  @init_flag introduced ≔ FALSE
+  end
+
+  event notRepresentable /* The character cannot be represented directly in the format. */
+  refines introduce
+  any rule seq ch direct
+  where
+  @grd_phase phase=literal
+  @grd_rule rule∈Rule
+  @grd_seq seq∈Sequence
+  @grd_ch ch∈Character
+  @grd_direct direct∈BOOL
+  @grd_not direct=FALSE
+  then
+  @act_phase phase ≔ escaped
+  @act_flag introduced ≔ TRUE
+  end
+
+  event unclear /* The visual representation of the character is unclear. */
+  refines introduce
+  any rule seq ch visual
+  where
+  @grd_phase phase=literal
+  @grd_rule rule∈Rule
+  @grd_seq seq∈Sequence
+  @grd_ch ch∈Character
+  @grd_visual visual∈BOOL
+  @grd_unclear visual=TRUE
+  then
+  @act_phase phase ≔ escaped
+  @act_flag introduced ≔ TRUE
+  end
+
+end

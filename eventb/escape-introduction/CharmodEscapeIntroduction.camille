@@ -1,0 +1,16 @@
+context CharmodEscapeIntroduction /* Shallow carriers for the introduction of an escape, clause C068. Rule is charmod:CharacterEscape. Sequence is charmod:EscapeSequence. Character is charmod:Character. Phase is machine state, distinct from the expansion phases. The module does not import this file. */
+
+sets
+  Rule /* Individuals of charmod:CharacterEscape. */
+  Sequence /* Individuals of charmod:EscapeSequence. The sequence this step produces. */
+  Character /* Individuals of charmod:Character. */
+  Phase /* literal or escaped. Not an OWL class. */
+
+constants
+  literal
+  escaped
+
+axioms
+  @phases partition(Phase,{literal},{escaped}) /* The two phases are distinct and exhaust Phase. */
+
+end

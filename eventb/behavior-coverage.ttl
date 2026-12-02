@@ -1,0 +1,634 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix charmod: <https://hiltonroscoe.com/ns/gufo/charmod#> .
+
+# Sentences of the Character Model considered for Rodin.
+# Not part of the reasoned ontology. fundamentals.ttl does not import this
+# document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the fundamentals module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/charmod#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "Character Model Event-B coverage"@en ;
+    rdfs:comment "Sentences of the Character Model considered for Rodin. Developments are the directories under eventb/."@en .
+
+# --- transcoding (clause Unicode_Encoding_Form, section 4.2) ---------------
+
+charmod:EventB-transcoding-encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Unicode_Encoding_Form" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:CharacterEncoding ;
+    ebcov:rodinComponent "CharmodTranscoding.buc" ;
+    ebcov:rodinElement "Encoding" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CharacterEncoding; class: Classification; claim: carrier set. The set names encoding individuals. Form and scheme stay one carrier, because section 4.2 says character encoding for both."@en ;
+    rdfs:label "transcoding encoding carrier"@en .
+
+charmod:EventB-transcoding-software a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Unicode_Encoding_Form" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:Software ;
+    ebcov:rodinComponent "CharmodTranscoding.buc" ;
+    ebcov:rodinElement "Software" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#Software; class: Classification; claim: carrier set. The program that performs a conversion stays a separate individual from the event."@en ;
+    rdfs:label "transcoding software carrier"@en .
+
+charmod:EventB-transcoding-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Unicode_Encoding_Form" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CharmodTranscoding.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending converted. Axiom phases partitions Phase into pending and converted. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "transcoding phase"@en .
+
+charmod:EventB-transcode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Unicode_Encoding_Form" ;
+    ebcov:status "machine" ;
+    ebcov:subject charmod:CharacterEncoding ;
+    ebcov:rodinComponent "TranscodingConvert.bum" ;
+    ebcov:rodinElement "transcode" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Encoding" ;
+    ebcov:guard "target∈Encoding" ;
+    ebcov:guard "program∈Software" ;
+    ebcov:guard "source≠target" ;
+    ebcov:action "phase ≔ converted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#Transcoding; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CharacterEncoding; class: Transition; claim: pending, after converted. Section 4.2 converts a coded sequence from one character encoding to another. The source and the target stay distinct. The event does not parse text, does not expand escapes, and does not adjust an embedded encoding label."@en ;
+    rdfs:label "transcoding event"@en .
+
+charmod:EventB-transcode-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Unicode_Encoding_Form" ;
+    ebcov:status "refinement" ;
+    ebcov:subject charmod:CharacterEncoding ;
+    ebcov:rodinComponent "TranscodingConvert_flag.bum" ;
+    ebcov:rodinElement "transcode" ;
+    ebcov:refines "transcode" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Encoding" ;
+    ebcov:guard "target∈Encoding" ;
+    ebcov:guard "program∈Software" ;
+    ebcov:guard "source≠target" ;
+    ebcov:action "phase ≔ converted" ;
+    ebcov:action "convertedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#Transcoding; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CharacterEncoding; class: Transition; claim: pending, after converted. The concrete event sets the flag as the phase becomes converted."@en ;
+    rdfs:label "transcoding refinement"@en .
+
+charmod:EventB-transcoding-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Unicode_Encoding_Form" ;
+    ebcov:status "refinement" ;
+    ebcov:subject charmod:CharacterEncoding ;
+    ebcov:rodinComponent "TranscodingConvert_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals converted exactly when the flag is true. The flag is machine state, not a second encoding class."@en ;
+    rdfs:label "transcoding gluing invariant"@en .
+
+charmod:EventB-transcoding-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Unicode_Encoding_Form" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TranscodingConvert_flag.bum" ;
+    ebcov:rodinElement "convertedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a completed conversion. The variable is not a gUFO class."@en ;
+    rdfs:label "transcoding flag"@en .
+
+charmod:EventB-transcoding-reorder a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Unicode_Encoding_Form" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#Transcoding; carrier: none; class: Undetermined; claim: unresolved. Section 4.2 says a conversion may reorder characters and may map one unit to many or many to one. The edition does not choose a single order or a single arity."@en ;
+    rdfs:label "transcoding reorder"@en .
+
+# --- reference processing (clause def-transcoding, section 4.3) ------------
+
+charmod:EventB-reference-content a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:TextualContent ;
+    ebcov:rodinComponent "CharmodReferenceProcessing.buc" ;
+    ebcov:rodinElement "Content" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#TextualContent; class: Classification; claim: carrier set. A textual data object stays distinct from the event that processes it."@en ;
+    rdfs:label "reference-processing content carrier"@en .
+
+charmod:EventB-reference-encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:CharacterEncoding ;
+    ebcov:rodinComponent "CharmodReferenceProcessing.buc" ;
+    ebcov:rodinElement "Encoding" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CharacterEncoding; class: Classification; claim: carrier set. The received encoding and the output encoding are individuals of this class."@en ;
+    rdfs:label "reference-processing encoding carrier"@en .
+
+charmod:EventB-reference-software a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:Software ;
+    ebcov:rodinComponent "CharmodReferenceProcessing.buc" ;
+    ebcov:rodinElement "Software" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#Software; class: Classification; claim: carrier set. The receiver program is not the event."@en ;
+    rdfs:label "reference-processing software carrier"@en .
+
+charmod:EventB-reference-text a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:CharacterString ;
+    ebcov:rodinComponent "CharmodReferenceProcessing.buc" ;
+    ebcov:rodinElement "Text" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CharacterString; class: Classification; claim: carrier set. The Unicode sequence is a character string. A code-unit string is not a member of this set."@en ;
+    rdfs:label "reference-processing text carrier"@en .
+
+charmod:EventB-reference-forms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:UnicodeEncodingForm ;
+    ebcov:rodinComponent "CharmodReferenceProcessing.buc" ;
+    ebcov:rodinElement "UnicodeForm" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#UnicodeEncodingForm; class: Classification; claim: enumeration utf8 utf16 utf32. Axiom forms copies every individual of the enumeration and no other. The context does not assert that this set is a subset of Encoding."@en ;
+    rdfs:label "reference-processing Unicode forms"@en .
+
+charmod:EventB-reference-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CharmodReferenceProcessing.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition received known unicode encoded. Axiom phases partitions Phase, and the six inequalities repeat that the phases are distinct. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "reference-processing phase"@en .
+
+charmod:EventB-step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ReferenceProcessing.bum" ;
+    ebcov:rodinElement "step" ;
+    ebcov:guard "phase∈{received,known,unicode}" ;
+    ebcov:guard "c∈Content" ;
+    ebcov:guard "e∈Encoding" ;
+    ebcov:guard "s∈Software" ;
+    ebcov:action "phase:∈{known,unicode,encoded}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#ReferenceProcessing; carrier: none; class: Transition; claim: phase in received known or unicode, after known or unicode or encoded. Section 4.3 requires the behavior of determining the encoding, interpreting the object as Unicode characters, processing that sequence, and encoding output. The abstract step leaves the object in one of those three phases. Each textual object is processed on its own, including when a specification allows several objects in different encodings."@en ;
+    rdfs:label "reference-processing step"@en .
+
+charmod:EventB-determine a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" , "C018" ;
+    ebcov:status "refinement" ;
+    ebcov:subject charmod:CharacterEncoding ;
+    ebcov:rodinComponent "ReferenceProcessing_flag.bum" ;
+    ebcov:rodinElement "determine" ;
+    ebcov:refines "step" ;
+    ebcov:guard "phase=received" ;
+    ebcov:guard "c∈Content" ;
+    ebcov:guard "e∈Encoding" ;
+    ebcov:guard "s∈Software" ;
+    ebcov:guard "h∈BOOL" ;
+    ebcov:guard "h=FALSE" ;
+    ebcov:action "phase ≔ known" ;
+    ebcov:action "encodingKnown ≔ TRUE" ;
+    ebcov:action "asUnicode ≔ FALSE" ;
+    ebcov:action "outputEncoded ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#ReferenceProcessing; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CharacterEncoding; class: Transition; claim: received, after known. The encoding is determined from specification information. Criterion C031 is the same after-state when no charset is supplied: the parameter is the specified default, and which default the specification names is a separate sentence. The guard h = FALSE disables heuristic determination. Heuristic detection is not its own event."@en ;
+    rdfs:label "determine encoding"@en .
+
+charmod:EventB-interpret a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "refinement" ;
+    ebcov:subject charmod:CharacterString ;
+    ebcov:rodinComponent "ReferenceProcessing_flag.bum" ;
+    ebcov:rodinElement "interpret" ;
+    ebcov:refines "step" ;
+    ebcov:guard "phase=known" ;
+    ebcov:guard "c∈Content" ;
+    ebcov:guard "e∈Encoding" ;
+    ebcov:guard "s∈Software" ;
+    ebcov:guard "u∈UnicodeForm" ;
+    ebcov:guard "text∈Text" ;
+    ebcov:action "phase ≔ unicode" ;
+    ebcov:action "encodingKnown ≔ TRUE" ;
+    ebcov:action "asUnicode ≔ TRUE" ;
+    ebcov:action "outputEncoded ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#ReferenceProcessing; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CharacterString; class: Transition; claim: known, after unicode. The object is interpreted as a sequence of Unicode characters, equivalent to some Unicode encoding form. The form is a parameter of this event. It is not a conversion event."@en ;
+    rdfs:label "interpret as Unicode"@en .
+
+charmod:EventB-process a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "refinement" ;
+    ebcov:subject charmod:CharacterString ;
+    ebcov:rodinComponent "ReferenceProcessing_flag.bum" ;
+    ebcov:rodinElement "process" ;
+    ebcov:refines "step" ;
+    ebcov:guard "phase=unicode" ;
+    ebcov:guard "c∈Content" ;
+    ebcov:guard "e∈Encoding" ;
+    ebcov:guard "s∈Software" ;
+    ebcov:guard "u∈UnicodeForm" ;
+    ebcov:guard "text∈Text" ;
+    ebcov:action "phase ≔ unicode" ;
+    ebcov:action "encodingKnown ≔ TRUE" ;
+    ebcov:action "asUnicode ≔ TRUE" ;
+    ebcov:action "outputEncoded ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#ReferenceProcessing; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CharacterString; class: Transition; claim: unicode, after unicode. Further processing is enabled only on the Unicode character sequence. Byte processing is not an event of this model."@en ;
+    rdfs:label "process Unicode sequence"@en .
+
+charmod:EventB-encode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "refinement" ;
+    ebcov:subject charmod:CharacterEncoding ;
+    ebcov:rodinComponent "ReferenceProcessing_flag.bum" ;
+    ebcov:rodinElement "encode" ;
+    ebcov:refines "step" ;
+    ebcov:guard "phase=unicode" ;
+    ebcov:guard "c∈Content" ;
+    ebcov:guard "e∈Encoding" ;
+    ebcov:guard "s∈Software" ;
+    ebcov:guard "text∈Text" ;
+    ebcov:action "phase ≔ encoded" ;
+    ebcov:action "encodingKnown ≔ TRUE" ;
+    ebcov:action "asUnicode ≔ TRUE" ;
+    ebcov:action "outputEncoded ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#ReferenceProcessing; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CharacterEncoding; class: Transition; claim: unicode, after encoded. Output, when produced, is encoded with a character encoding chosen among those the specification allows. The guard is membership in the encoding carrier. There is no second class of allowed encodings."@en ;
+    rdfs:label "encode output"@en .
+
+charmod:EventB-reference-glue-known a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReferenceProcessing_flag.bum" ;
+    ebcov:rodinElement "glue_known" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: encoding known exactly in phases known, unicode, and encoded. The flag is machine state."@en ;
+    rdfs:label "encoding-known gluing invariant"@en .
+
+charmod:EventB-reference-glue-unicode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReferenceProcessing_flag.bum" ;
+    ebcov:rodinElement "glue_unicode" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: interpreted exactly in phases unicode and encoded. The flag is machine state."@en ;
+    rdfs:label "as-Unicode gluing invariant"@en .
+
+charmod:EventB-reference-glue-output a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReferenceProcessing_flag.bum" ;
+    ebcov:rodinElement "glue_output" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: output encoded exactly in phase encoded. The flag is machine state."@en ;
+    rdfs:label "output-encoded gluing invariant"@en .
+
+charmod:EventB-reference-flags a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReferenceProcessing_flag.bum" ;
+    ebcov:rodinElement "encodingKnown" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flags encodingKnown, asUnicode, and outputEncoded. The three variables are machine state, not new OWL classes. asUnicode and outputEncoded are declared in the same machine."@en ;
+    rdfs:label "reference-processing flags"@en .
+
+charmod:EventB-single-encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject charmod:CharacterEncoding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CharacterEncoding; class: Classification; claim: cardinality CharacterEncoding. Criterion C013 requires one character encoding for a textual data object. That cardinality stays in the fundamentals module. It is not a phase."@en ;
+    rdfs:label "single encoding"@en .
+
+charmod:EventB-repertoire a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject charmod:Character ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#Character; class: Classification; claim: enumeration Character. Criteria C070, C077, C078, and C079 bound the code points a specification may exclude or allow. The fundamentals module does not enumerate code points, so the bounds stay there."@en ;
+    rdfs:label "repertoire bounds"@en .
+
+charmod:EventB-label-adjustment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-transcoding" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#ReferenceProcessing; carrier: none; class: Undetermined; claim: unresolved. Section 4.3 says a character-encoding label is adjusted if necessary. The edition does not say whether the label changes."@en ;
+    rdfs:label "encoding-label adjustment"@en .
+
+# --- identification (clauses C078 and C018) --------------------------------
+
+charmod:EventB-unique-or-identified a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C078" ;
+    ebcov:status "recorded" ;
+    ebcov:subject charmod:IdentifiedEncoding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#IdentifiedEncoding; class: Undetermined; claim: unresolved. Criterion C015 requires either a unique character encoding or an identification mechanism. Criterion C016 recommends the unique encoding for a new design and still allows identification. The edition does not choose one design."@en ;
+    rdfs:label "unique encoding or identification"@en .
+
+charmod:EventB-unique-utf a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C017" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject charmod:UnicodeEncodingForm ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#UnicodeEncodingForm; class: Classification; claim: enumeration utf8 utf16 utf32. Criterion C018 says that when a unique encoding is required, it is UTF-8, UTF-16, or UTF-32. The closed enumeration stays in the fundamentals module."@en ;
+    rdfs:label "unique encoding enumeration"@en .
+
+charmod:EventB-default-encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C018" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#UnicodeEncodingForm; class: Undetermined; claim: unresolved. Criterion C027 says a required default is UTF-8, or UTF-16, or both when they can be distinguished. The edition does not choose one default."@en ;
+    rdfs:label "default encoding"@en .
+
+charmod:EventB-iana a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C018" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. Criterion C030 says a recognized IANA charset name is interpreted by the registry. The closure is https://hiltonroscoe.com/ns/gufo/charmod#fundamentals, the spine https://hiltonroscoe.com/ns/gufo/charmod#, gUFO, and markup. No ontology of the IANA charset registry is in that closure. The registry is the citation charmod:ianaCharsetRegistry in ontology/references.ttl, and charset names are not copied."@en ;
+    rdfs:label "IANA charset interpretation"@en .
+
+charmod:EventB-conflict-resolution a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C018" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Criterion C035 requires a specification to define a conflict-resolution mechanism and gives priorities only as an example. The edition does not choose the outcome."@en ;
+    rdfs:label "encoding conflict resolution"@en .
+
+charmod:EventB-identification-use a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C018" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject charmod:IdentifiedEncoding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#IdentifiedEncoding; class: Classification; claim: inherence IdentifiedEncoding in TextualContent. Criterion C034 says content uses the identification facilities a format offers. The quality inheres in textual content in the fundamentals module."@en ;
+    rdfs:label "identification facilities"@en .
+
+# --- escapes (clause C068, section 4.6) ------------------------------------
+
+charmod:EventB-escape-rule a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:CharacterEscape ;
+    ebcov:rodinComponent "CharmodEscapeExpansion.buc" ;
+    ebcov:rodinElement "Rule" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CharacterEscape; class: Classification; claim: carrier set. The rule is a constraint. It is not the occurrence that expands an escape. Introduction declares the same class in its own context."@en ;
+    rdfs:label "escape rule carrier"@en .
+
+charmod:EventB-escape-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:EscapeSequence ;
+    ebcov:rodinComponent "CharmodEscapeExpansion.buc" ;
+    ebcov:rodinElement "Sequence" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#EscapeSequence; class: Classification; claim: carrier set. The sequence stays disjoint from the rule. The introduction context declares its own Sequence set for the same class."@en ;
+    rdfs:label "escape sequence carrier"@en .
+
+charmod:EventB-escape-character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:Character ;
+    ebcov:rodinComponent "CharmodEscapeExpansion.buc" ;
+    ebcov:rodinElement "Character" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#Character; class: Classification; claim: carrier set. The character an escape represents. The introduction context declares its own Character set."@en ;
+    rdfs:label "escape character carrier"@en .
+
+charmod:EventB-escape-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CharmodEscapeExpansion.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition escaped expanded. Axiom phases partitions Phase. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "escape expansion phase"@en .
+
+charmod:EventB-expand a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "machine" ;
+    ebcov:subject charmod:Character ;
+    ebcov:rodinComponent "EscapeExpansion.bum" ;
+    ebcov:rodinElement "expand" ;
+    ebcov:guard "phase=escaped" ;
+    ebcov:guard "rule∈Rule" ;
+    ebcov:guard "seq∈Sequence" ;
+    ebcov:guard "ch∈Character" ;
+    ebcov:action "phase ≔ expanded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#Character; class: Transition; claim: escaped, after expanded. Section 4.6 says expanding a character escape replaces the sequence with the character it represents. The rule, the sequence, and the character stay distinct. Criterion C046 is the same after-state: the character is acceptable where its unescaped form is."@en ;
+    rdfs:label "escape expansion"@en .
+
+charmod:EventB-expand-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "refinement" ;
+    ebcov:subject charmod:Character ;
+    ebcov:rodinComponent "EscapeExpansion_flag.bum" ;
+    ebcov:rodinElement "expand" ;
+    ebcov:refines "expand" ;
+    ebcov:guard "phase=escaped" ;
+    ebcov:guard "rule∈Rule" ;
+    ebcov:guard "seq∈Sequence" ;
+    ebcov:guard "ch∈Character" ;
+    ebcov:action "phase ≔ expanded" ;
+    ebcov:action "expandedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#Character; class: Transition; claim: escaped, after expanded. The concrete event sets the flag as the sequence is replaced by the character."@en ;
+    rdfs:label "escape expansion refinement"@en .
+
+charmod:EventB-expand-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EscapeExpansion_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals expanded exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "escape expansion gluing invariant"@en .
+
+charmod:EventB-introduction-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CharmodEscapeIntroduction.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition literal escaped. Axiom phases partitions Phase. The after-state escaped is not an after-value of expansion, so this is a separate development."@en ;
+    rdfs:label "escape introduction phase"@en .
+
+charmod:EventB-introduction-rule a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:CharacterEscape ;
+    ebcov:rodinComponent "CharmodEscapeIntroduction.buc" ;
+    ebcov:rodinElement "Rule" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CharacterEscape; class: Classification; claim: carrier set. The introduction context declares the rule again, because a context does not extend another context."@en ;
+    rdfs:label "escape introduction rule"@en .
+
+charmod:EventB-introduction-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:EscapeSequence ;
+    ebcov:rodinComponent "CharmodEscapeIntroduction.buc" ;
+    ebcov:rodinElement "Sequence" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#EscapeSequence; class: Classification; claim: carrier set. The sequence is the value this step produces. It stays disjoint from the rule."@en ;
+    rdfs:label "escape introduction sequence"@en .
+
+charmod:EventB-introduction-character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:Character ;
+    ebcov:rodinComponent "CharmodEscapeIntroduction.buc" ;
+    ebcov:rodinElement "Character" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#Character; class: Classification; claim: carrier set. The character that is written as an escape stays distinct from the sequence."@en ;
+    rdfs:label "escape introduction character"@en .
+
+charmod:EventB-introduce a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "machine" ;
+    ebcov:subject charmod:EscapeSequence ;
+    ebcov:rodinComponent "EscapeIntroduction.bum" ;
+    ebcov:rodinElement "introduce" ;
+    ebcov:guard "phase=literal" ;
+    ebcov:guard "rule∈Rule" ;
+    ebcov:guard "seq∈Sequence" ;
+    ebcov:guard "ch∈Character" ;
+    ebcov:action "phase ≔ escaped" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#EscapeSequence; class: Transition; claim: literal, after escaped. Section 4.6 says escaping a character expresses it with the syntactic device. The sequence produced is not the character and not the rule."@en ;
+    rdfs:label "escape introduction"@en .
+
+charmod:EventB-not-representable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "refinement" ;
+    ebcov:subject charmod:EscapeSequence ;
+    ebcov:rodinComponent "EscapeIntroduction_flag.bum" ;
+    ebcov:rodinElement "notRepresentable" ;
+    ebcov:refines "introduce" ;
+    ebcov:guard "phase=literal" ;
+    ebcov:guard "rule∈Rule" ;
+    ebcov:guard "seq∈Sequence" ;
+    ebcov:guard "ch∈Character" ;
+    ebcov:guard "direct∈BOOL" ;
+    ebcov:guard "direct=FALSE" ;
+    ebcov:action "phase ≔ escaped" ;
+    ebcov:action "introduced ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#EscapeSequence; class: Transition; claim: literal and not directly representable, after escaped. Criterion C047 enables an escape when the character is not directly representable in the format or the encoding. The guard direct = FALSE is that condition."@en ;
+    rdfs:label "escape when not representable"@en .
+
+charmod:EventB-unclear a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "refinement" ;
+    ebcov:subject charmod:EscapeSequence ;
+    ebcov:rodinComponent "EscapeIntroduction_flag.bum" ;
+    ebcov:rodinElement "unclear" ;
+    ebcov:refines "introduce" ;
+    ebcov:guard "phase=literal" ;
+    ebcov:guard "rule∈Rule" ;
+    ebcov:guard "seq∈Sequence" ;
+    ebcov:guard "ch∈Character" ;
+    ebcov:guard "visual∈BOOL" ;
+    ebcov:guard "visual=TRUE" ;
+    ebcov:action "phase ≔ escaped" ;
+    ebcov:action "introduced ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#EscapeSequence; class: Transition; claim: literal and visually unclear, after escaped. Criterion C047 also enables an escape when the visual representation is unclear. The guard visual = TRUE is that condition. The after-state is the same as the other reason."@en ;
+    rdfs:label "escape when visually unclear"@en .
+
+charmod:EventB-introduction-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EscapeIntroduction_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals escaped exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "escape introduction gluing invariant"@en .
+
+charmod:EventB-escape-syntax a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "recorded" ;
+    ebcov:subject charmod:EscapeSequence ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#EscapeSequence; class: Undetermined; claim: unresolved. Criterion C044 recommends either an explicit end delimiter or a fixed number of characters, and does not choose one syntax."@en ;
+    rdfs:label "escape syntax"@en .
+
+charmod:EventB-numeric-escape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C068" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject charmod:Character ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#Character; class: Classification; claim: functional Character. Criterion C045 says a numeric escape denotes the Unicode code point of the character. The number is part of the escape, not a before and after."@en ;
+    rdfs:label "numeric escape"@en .
+
+# --- string indexing (clause def-grapheme-string, section 6.2) -------------
+
+charmod:EventB-indexing-basis a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-grapheme-string" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:IndexingBasis ;
+    ebcov:rodinComponent "CharmodStringIndexing.buc" ;
+    ebcov:rodinElement "Basis" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#IndexingBasis; class: Classification; claim: enumeration characterBasis codeUnitBasis graphemeBasis byteBasis. Axiom bases copies every individual and no other, because the indexing guard quantifies over the basis."@en ;
+    rdfs:label "indexing basis carrier"@en .
+
+charmod:EventB-indexing-software a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-grapheme-string" ;
+    ebcov:status "context" ;
+    ebcov:subject charmod:Software ;
+    ebcov:rodinComponent "CharmodStringIndexing.buc" ;
+    ebcov:rodinElement "Software" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#Software; class: Classification; claim: carrier set. The process that selects a position stays distinct from the indexing event."@en ;
+    rdfs:label "indexing software carrier"@en .
+
+charmod:EventB-indexing-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-grapheme-string" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CharmodStringIndexing.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition idle indexed. Axiom phases partitions Phase. A position is not an OWL class, so the phase has no subject."@en ;
+    rdfs:label "indexing phase"@en .
+
+charmod:EventB-index a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-grapheme-string" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "StringIndexing.bum" ;
+    ebcov:rodinElement "index" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "basis∈Basis" ;
+    ebcov:guard "program∈Software" ;
+    ebcov:action "phase ≔ indexed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#StringIndexing; carrier: none; class: Transition; claim: idle, after indexed. Section 6.2 selects a position by counting one unit. The basis is a parameter. Criterion C055, that an index is a boundary between units, is what the indexed phase denotes. It does not choose which unit is required."@en ;
+    rdfs:label "string indexing"@en .
+
+charmod:EventB-index-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-grapheme-string" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StringIndexing_flag.bum" ;
+    ebcov:rodinElement "index" ;
+    ebcov:refines "index" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "basis∈Basis" ;
+    ebcov:guard "program∈Software" ;
+    ebcov:action "phase ≔ indexed" ;
+    ebcov:action "indexedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#StringIndexing; carrier: none; class: Transition; claim: idle, after indexed. The concrete event sets the flag as a boundary is selected."@en ;
+    rdfs:label "string indexing refinement"@en .
+
+charmod:EventB-indexing-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-grapheme-string" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StringIndexing_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals indexed exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "indexing gluing invariant"@en .
+
+charmod:EventB-index-basis-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-grapheme-string" ;
+    ebcov:status "recorded" ;
+    ebcov:subject charmod:IndexingBasis ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#StringIndexing; carrier: https://hiltonroscoe.com/ns/gufo/charmod#IndexingBasis; class: Undetermined; claim: unresolved. Criteria C051, C052, C071, and C072 recommend a character basis, permit a code-unit basis, permit a grapheme basis, and do not recommend a byte basis. The edition does not require one basis."@en ;
+    rdfs:label "indexing basis choice"@en .
+
+charmod:EventB-index-origin a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-grapheme-string" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#StringIndexing; carrier: none; class: Undetermined; claim: unresolved. The indexing criterion that recommends an origin of zero does not require it. The machine does not encode an origin."@en ;
+    rdfs:label "index origin"@en .
+
+charmod:EventB-grapheme-definition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-grapheme-string" ;
+    ebcov:status "recorded" ;
+    ebcov:subject charmod:GraphemeCluster ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/charmod#StringIndexing; carrier: https://hiltonroscoe.com/ns/gufo/charmod#GraphemeCluster; class: Undetermined; claim: unresolved. Criterion C074 says a grapheme-cluster index uses the default clusters of Unicode Standard Annex 29 or a defined tailoring. The edition does not choose one. Annex 29 is a citation, not an import."@en ;
+    rdfs:label "grapheme cluster definition"@en .
+
+charmod:EventB-index-boundary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-grapheme-string" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject charmod:Character ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#Character; class: Shape; claim: order of counting units. Criterion C055 treats an index as a boundary between units that are present together. The shape is not a phase."@en ;
+    rdfs:label "index as boundary"@en .
+
+# --- order and collation ----------------------------------------------------
+
+charmod:EventB-logical-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C002" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject charmod:Character ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#Character; class: Shape; claim: order of characters. Criteria C003 and C075 keep stored, interchanged, and selected characters in logical order. The characters are present together. The shape is not a phase."@en ;
+    rdfs:label "logical order"@en .
+
+charmod:EventB-collation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C005" ;
+    ebcov:status "recorded" ;
+    ebcov:subject charmod:CollationUnit ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/charmod#CollationUnit; class: Undetermined; claim: unresolved. Criteria C006, C007, and C066 sort and search by collation units whose language may differ per user and whose rules the user may select. The edition does not name a single order."@en ;
+    rdfs:label "collation order"@en .
+
+# --- normalization Working Draft (citation, no closure document) -----------
+
+charmod:EventB-normalization-draft a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "h-definitioncasefolding" , "h-canonical_compatibility" , "h-composition_decomposition" , "h-normalization_forms" , "h-characterescapes" , "h-unicodecontrols" , "h-legacycharacterencoding" , "h-otherequivalences" , "h-matchingalgorithm" , "h-convertingtocommonunicodeform" , "h-choice-of-normalization-form" , "h-content-reqs" , "h-non-normalizing" , "h-normalizing-spec" , "h-handlingcasefolding" , "h-formal-language" , "h-non-normalizing-requirements" , "h-handlingunicodecontrols" , "h-searchingconsiderations" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. No class under ontology/ declares these clause numbers, and the leaves have no addressed term, so there is no closure document. The Working Draft of 19 November 2015 is the citation charmod:charmodNorm. Case folding, normalization forms, legacy conversion, and the matching steps are not carriers. The same five-part identity covers each of these clauses. The section on expanding escapes is a placeholder and states no step."@en ;
+    rdfs:label "normalization Working Draft"@en .

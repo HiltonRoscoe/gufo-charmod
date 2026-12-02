@@ -1,0 +1,36 @@
+machine EscapeExpansion_flag /* Superposition. phase is retained. expandedFlag is the machine view of the character having replaced the escape. The gluing invariant is phase = expanded exactly when expandedFlag is TRUE. */
+
+refines EscapeExpansion
+
+sees CharmodEscapeExpansion
+
+variables
+  phase /* Retained from EscapeExpansion. */
+  expandedFlag /* The escape has been replaced by the character it represents. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag expandedFlag∈BOOL
+  @glue phase=expanded⇔expandedFlag=TRUE /* Gluing invariant. Expanded is exactly a completed expansion. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ escaped
+  @init_flag expandedFlag ≔ FALSE
+  end
+
+  event expand /* Same guards as the abstract event. Sets the flag as the phase becomes expanded. */
+  refines expand
+  any rule seq ch
+  where
+  @grd_phase phase=escaped
+  @grd_rule rule∈Rule
+  @grd_seq seq∈Sequence
+  @grd_ch ch∈Character
+  then
+  @act_phase phase ≔ expanded
+  @act_flag expandedFlag ≔ TRUE
+  end
+
+end
