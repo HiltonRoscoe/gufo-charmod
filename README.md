@@ -20,6 +20,14 @@ Definitions in the Turtle are original wording. `charmod:specQuote` is declared 
 
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
+## Event-B
+
+Behavioral sentences are Camille text under `eventb/`. The registry is `eventb/behavior-coverage.ttl`. It imports the Event-B coverage vocabulary and does not import the fundamentals module. The reasoned Turtle does not name that vocabulary.
+
+The closure of `https://hiltonroscoe.com/ns/gufo/charmod#fundamentals` is that module, the spine, gUFO, and markup. Markup has no Event-B model. These developments do not import one. The normalization Working Draft stays a citation, so its matching and normalization steps are recorded and have no machine.
+
+Transcoding, reference processing, escape expansion, escape introduction, and string indexing are the transitions. Rodin runs on pull requests as `eventb / rodin`. That job is not a required check. The ontology gate is unchanged.
+
 
 ```
 references/                    pinned edition (PDF files are gitignored)
@@ -30,6 +38,7 @@ ontology/fundamentals-abox.ttl examples and the seventy criteria
 ontology/references.ttl        citation record, not loaded by the reasoner
 ontology/clauses.ttl           clause manifest
 ontology/coverage.ttl          one Coverage- entry per leaf
+eventb/                        Camille developments and the coverage registry
 ontology/extracted-manifest.txt  re-extraction of references/
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes

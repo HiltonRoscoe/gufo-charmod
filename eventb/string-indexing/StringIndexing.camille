@@ -1,0 +1,27 @@
+machine StringIndexing /* Abstract machine for string indexing, clause def-grapheme-string. Selecting a position counts one unit. Which unit is required is not chosen here. The position is not an OWL class. */
+
+sees CharmodStringIndexing
+
+variables
+  phase /* Current indexing phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event index /* A boundary is selected by counting the basis. The basis stays a parameter, not an after-state. */
+  any basis program
+  where
+  @grd_phase phase=idle
+  @grd_basis basis∈Basis
+  @grd_program program∈Software
+  then
+  @act_phase phase ≔ indexed
+  end
+
+end

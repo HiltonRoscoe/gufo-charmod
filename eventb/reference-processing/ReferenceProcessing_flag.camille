@@ -1,0 +1,98 @@
+machine ReferenceProcessing_flag /* Superposition. phase is retained. encodingKnown, asUnicode, and outputEncoded are flags. Each concrete event refines step and strengthens the phase guard. Heuristic determination is disabled by h = FALSE on determine. */
+
+refines ReferenceProcessing
+
+sees CharmodReferenceProcessing
+
+variables
+  phase /* Retained from ReferenceProcessing. */
+  encodingKnown /* The character encoding of the received object has been determined. Not a new OWL class. */
+  asUnicode /* The object has been interpreted as a sequence of Unicode characters. */
+  outputEncoded /* Output text has been encoded. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_known encodingKnown∈BOOL
+  @typing_unicode asUnicode∈BOOL
+  @typing_output outputEncoded∈BOOL
+  @glue_known (encodingKnown=TRUE)⇔((phase=known)∨(phase=unicode)∨(phase=encoded)) /* Gluing invariant. Known, unicode, and encoded are exactly a determined encoding. */
+  @glue_unicode (asUnicode=TRUE)⇔((phase=unicode)∨(phase=encoded)) /* Gluing invariant. Unicode and encoded are exactly an interpreted character sequence. */
+  @glue_output (outputEncoded=TRUE)⇔(phase=encoded) /* Gluing invariant. Encoded is exactly output that has been encoded. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ received
+  @init_known encodingKnown ≔ FALSE
+  @init_unicode asUnicode ≔ FALSE
+  @init_output outputEncoded ≔ FALSE
+  end
+
+  event determine /* Clause def-transcoding and C029. The encoding is determined from specification information. C028: this event is not a heuristic. C031 is the same after-state when no charset is supplied. */
+  refines step
+  any c e s h
+  where
+  @grd_phase phase=received
+  @grd_c c∈Content
+  @grd_e e∈Encoding
+  @grd_s s∈Software
+  @grd_h h∈BOOL
+  @grd_heuristic h=FALSE
+  then
+  @act_phase phase ≔ known
+  @act_known encodingKnown ≔ TRUE
+  @act_unicode asUnicode ≔ FALSE
+  @act_output outputEncoded ≔ FALSE
+  end
+
+  event interpret /* The received object is a sequence of Unicode characters, equivalent to some Unicode encoding form. Enabled only once the encoding is known. */
+  refines step
+  any c e s u text
+  where
+  @grd_phase phase=known
+  @grd_c c∈Content
+  @grd_e e∈Encoding
+  @grd_s s∈Software
+  @grd_u u∈UnicodeForm
+  @grd_text text∈Text
+  then
+  @act_phase phase ≔ unicode
+  @act_known encodingKnown ≔ TRUE
+  @act_unicode asUnicode ≔ TRUE
+  @act_output outputEncoded ≔ FALSE
+  end
+
+  event process /* Further processing is enabled only on the Unicode character sequence. */
+  refines step
+  any c e s u text
+  where
+  @grd_phase phase=unicode
+  @grd_c c∈Content
+  @grd_e e∈Encoding
+  @grd_s s∈Software
+  @grd_u u∈UnicodeForm
+  @grd_text text∈Text
+  then
+  @act_phase phase ≔ unicode
+  @act_known encodingKnown ≔ TRUE
+  @act_unicode asUnicode ≔ TRUE
+  @act_output outputEncoded ≔ FALSE
+  end
+
+  event encode /* Output, when produced, is encoded with a character encoding. Enabled only after interpretation. */
+  refines step
+  any c e s text
+  where
+  @grd_phase phase=unicode
+  @grd_c c∈Content
+  @grd_e e∈Encoding
+  @grd_s s∈Software
+  @grd_text text∈Text
+  then
+  @act_phase phase ≔ encoded
+  @act_known encodingKnown ≔ TRUE
+  @act_unicode asUnicode ≔ TRUE
+  @act_output outputEncoded ≔ TRUE
+  end
+
+end

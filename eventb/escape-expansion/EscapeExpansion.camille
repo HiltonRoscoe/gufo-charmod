@@ -1,0 +1,28 @@
+machine EscapeExpansion /* Abstract machine for expanding a character escape, clause C068. The occurrence replaces the escape sequence with the character it represents. The rule stays a constraint, not the event. */
+
+sees CharmodEscapeExpansion
+
+variables
+  phase /* Current expansion phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ escaped
+  end
+
+  event expand /* The escape sequence is replaced by the character it represents. The rule, the sequence, and the character stay distinct. */
+  any rule seq ch
+  where
+  @grd_phase phase=escaped
+  @grd_rule rule∈Rule
+  @grd_seq seq∈Sequence
+  @grd_ch ch∈Character
+  then
+  @act_phase phase ≔ expanded
+  end
+
+end

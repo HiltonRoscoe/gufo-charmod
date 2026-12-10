@@ -1,0 +1,16 @@
+context CharmodEscapeExpansion /* Shallow carriers for clause C068. Rule is charmod:CharacterEscape. Sequence is charmod:EscapeSequence. Character is charmod:Character. The rule and the sequence stay distinct sets, because the fundamentals module keeps those classes disjoint. Phase is machine state and is not a gUFO class. The module does not import this file. */
+
+sets
+  Rule /* Individuals of charmod:CharacterEscape. The rule, not the occurrence. */
+  Sequence /* Individuals of charmod:EscapeSequence. */
+  Character /* Individuals of charmod:Character. The character the escape represents. */
+  Phase /* escaped or expanded. Not an OWL class. */
+
+constants
+  escaped
+  expanded
+
+axioms
+  @phases partition(Phase,{escaped},{expanded}) /* The two phases are distinct and exhaust Phase. */
+
+end

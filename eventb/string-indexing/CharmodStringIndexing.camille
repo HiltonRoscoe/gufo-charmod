@@ -1,0 +1,20 @@
+context CharmodStringIndexing /* Shallow carriers for clause def-grapheme-string. Basis is the charmod:IndexingBasis enumeration, every individual and no other. Software is charmod:Software. Phase is machine state and is not a gUFO class. The module does not import this file. */
+
+sets
+  Basis /* The four indexing units. */
+  Software /* Individuals of charmod:Software. */
+  Phase /* idle or indexed. Not an OWL class. */
+
+constants
+  characterBasis
+  codeUnitBasis
+  graphemeBasis
+  byteBasis
+  idle
+  indexed
+
+axioms
+  @bases partition(Basis,{characterBasis},{codeUnitBasis},{graphemeBasis},{byteBasis}) /* Character, code unit, grapheme cluster, and byte, and no other basis. */
+  @phases partition(Phase,{idle},{indexed}) /* The two phases are distinct and exhaust Phase. */
+
+end

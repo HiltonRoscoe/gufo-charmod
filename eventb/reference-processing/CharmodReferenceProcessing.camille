@@ -1,0 +1,30 @@
+context CharmodReferenceProcessing /* Shallow carriers for clause def-transcoding. Content is charmod:TextualContent. Encoding is charmod:CharacterEncoding. Software is charmod:Software. Text is charmod:CharacterString. UnicodeForm is the charmod:UnicodeEncodingForm enumeration, every individual and no other. Phase is machine state and is not a gUFO class. UnicodeForm is not declared a subset of Encoding: that subclass stays in the fundamentals module. The module does not import this file. */
+
+sets
+  Content /* Individuals of charmod:TextualContent. */
+  Encoding /* Individuals of charmod:CharacterEncoding. */
+  Software /* Individuals of charmod:Software. The receiver is not the reference-processing event. */
+  Text /* Individuals of charmod:CharacterString. The Unicode sequence, not a byte string. */
+  UnicodeForm /* The three Unicode encoding forms. */
+  Phase /* received, known, unicode, or encoded. Not an OWL class. */
+
+constants
+  received
+  known
+  unicode
+  encoded
+  utf8
+  utf16
+  utf32
+
+axioms
+  @phases partition(Phase,{received},{known},{unicode},{encoded}) /* The four phases are distinct and exhaust Phase. */
+  @received_known received≠known /* The partition keeps the phases distinct. Written as an inequality the gluing proofs can use. */
+  @received_unicode received≠unicode
+  @received_encoded received≠encoded
+  @known_unicode known≠unicode
+  @known_encoded known≠encoded
+  @unicode_encoded unicode≠encoded
+  @forms partition(UnicodeForm,{utf8},{utf16},{utf32}) /* UTF-8, UTF-16, and UTF-32, and no other form. */
+
+end

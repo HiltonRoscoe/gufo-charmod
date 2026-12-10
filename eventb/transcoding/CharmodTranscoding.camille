@@ -1,0 +1,15 @@
+context CharmodTranscoding /* Shallow carriers for clause Unicode_Encoding_Form. Encoding is charmod:CharacterEncoding. Software is charmod:Software. Phase is machine state and is not a gUFO class. Form and scheme stay one carrier, because the clause says character encoding for both. The fundamentals module does not import this file. */
+
+sets
+  Encoding /* Individuals of charmod:CharacterEncoding. */
+  Software /* Individuals of charmod:Software. The program is not the transcoding event. */
+  Phase /* pending or converted. Not an OWL class. */
+
+constants
+  pending
+  converted
+
+axioms
+  @phases partition(Phase,{pending},{converted}) /* The two phases are distinct and exhaust Phase. */
+
+end
