@@ -1,0 +1,7 @@
+{
+  "title": "gufo-charmod",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "fundamentals": "fundamentals.ttl"
+  }
+}
